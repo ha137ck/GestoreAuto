@@ -5,20 +5,14 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class DatabaseManager { //TODO DatabaseManager.inizializzaDatabase(); da mettere nel main.
+public class DatabaseManager {
 
     // Il nome del file del database portatile
-    private static final String URL = "jdbc:sqlite:gestore_auto.db";
+    private static final String URL = "jdbc:sqlite:gestore_auto.db?foreign_keys=on";
 
     // Metodo per aprire la connessione
-    public static Connection connect() {
-        Connection conn = null;
-        try {
-            conn = DriverManager.getConnection(URL);
-        } catch (SQLException e) {
-            System.out.println("Errore di connessione a SQLite: " + e.getMessage());
-        }
-        return conn;
+    public static Connection connect() throws SQLException {
+        return DriverManager.getConnection(URL);
     }
 
     // Metodo che crea le tabelle se non esistono già
@@ -87,8 +81,6 @@ public class DatabaseManager { //TODO DatabaseManager.inizializzaDatabase(); da 
         try (Connection conn = connect();
              Statement stmt = conn.createStatement()) {
 
-            // Abilita il vincolo delle Foreign Keys (fondamentale per ON DELETE CASCADE in SQLite)
-            stmt.execute("PRAGMA foreign_keys = ON;");
 
             // Creazione effettiva delle tabelle
             stmt.execute(tabellaVeicoli);

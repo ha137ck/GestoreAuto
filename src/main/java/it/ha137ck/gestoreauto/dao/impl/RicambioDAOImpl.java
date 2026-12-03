@@ -11,7 +11,7 @@ import java.util.List;
 public class RicambioDAOImpl implements RicambioDAO {
 
     @Override
-    public void inserisciRicambio(Ricambio r) {
+    public void inserisciRicambio(Ricambio r) throws SQLException {
         String sql = "INSERT INTO Ricambi (targa_veicolo, nome_ricambio, codice_oem, descrizione, costo, link_acquisto, comprato) VALUES (?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, r.getTargaVeicolo());
@@ -23,11 +23,11 @@ public class RicambioDAOImpl implements RicambioDAO {
             pstmt.setString(6, r.getLinkAcquisto() != null ? String.join(",", r.getLinkAcquisto()) : "");
             pstmt.setInt(7, r.isComprato() ? 1 : 0);
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 
     @Override
-    public List<Ricambio> getRicambiPerTarga(String targa) {
+    public List<Ricambio> getRicambiPerTarga(String targa) throws SQLException {
         List<Ricambio> lista = new ArrayList<>();
         String sql = "SELECT * FROM Ricambi WHERE targa_veicolo = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -36,16 +36,16 @@ public class RicambioDAOImpl implements RicambioDAO {
             while (rs.next()) {
                 String linksStr = rs.getString("link_acquisto");
                 // Ricostruiamo la lista di stringhe
-                List<String> links = (linksStr != null && !linksStr.isEmpty()) ? Arrays.asList(linksStr.split(",")) : new ArrayList<>();
+                List<String> links = (linksStr != null && !linksStr.isEmpty()) ? new ArrayList<>(Arrays.asList(linksStr.split(","))) : new ArrayList<>();
                 lista.add(new Ricambio(rs.getInt("id_ricambio"), rs.getString("targa_veicolo"), rs.getString("nome_ricambio"),
                         rs.getString("codice_oem"), rs.getString("descrizione"), rs.getDouble("costo"), links, rs.getInt("comprato") == 1));
             }
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
         return lista;
     }
 
     @Override
-    public void aggiornaRicambio(Ricambio r) {
+    public void aggiornaRicambio(Ricambio r) throws SQLException {
         String sql = "UPDATE Ricambi SET nome_ricambio = ?, codice_oem = ?, descrizione = ?, costo = ?, link_acquisto = ?, comprato = ? WHERE id_ricambio = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, r.getNomeRicambio());
@@ -56,15 +56,15 @@ public class RicambioDAOImpl implements RicambioDAO {
             pstmt.setInt(6, r.isComprato() ? 1 : 0);
             pstmt.setInt(7, r.getIdRicambio());
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 
     @Override
-    public void eliminaRicambio(int id) {
+    public void eliminaRicambio(int id) throws SQLException {
         String sql = "DELETE FROM Ricambi WHERE id_ricambio = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 }

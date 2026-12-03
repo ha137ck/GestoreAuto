@@ -11,7 +11,7 @@ import java.util.List;
 public class ProblemaDAOImpl implements ProblemaDAO {
 
     @Override
-    public void inserisciProblema(Problema p) {
+    public void inserisciProblema(Problema p) throws SQLException {
         String sql = "INSERT INTO Problemi (targa_veicolo, tipo_problema, descrizione, data_segnalazione, urgenza, stato) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, p.getTargaVeicolo());
@@ -21,11 +21,11 @@ public class ProblemaDAOImpl implements ProblemaDAO {
             pstmt.setString(5, p.getUrgenza());
             pstmt.setString(6, p.getStato());
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 
     @Override
-    public List<Problema> getProblemiPerTarga(String targa) {
+    public List<Problema> getProblemiPerTarga(String targa) throws SQLException {
         List<Problema> lista = new ArrayList<>();
         String sql = "SELECT * FROM Problemi WHERE targa_veicolo = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -37,12 +37,12 @@ public class ProblemaDAOImpl implements ProblemaDAO {
                 lista.add(new Problema(rs.getInt("id_problema"), rs.getString("targa_veicolo"), rs.getString("tipo_problema"),
                         rs.getString("descrizione"), data, rs.getString("urgenza"), rs.getString("stato")));
             }
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
         return lista;
     }
 
     @Override
-    public void aggiornaProblema(Problema p) {
+    public void aggiornaProblema(Problema p) throws SQLException {
         String sql = "UPDATE Problemi SET tipo_problema = ?, descrizione = ?, data_segnalazione = ?, urgenza = ?, stato = ? WHERE id_problema = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, p.getTipoProblema());
@@ -52,15 +52,15 @@ public class ProblemaDAOImpl implements ProblemaDAO {
             pstmt.setString(5, p.getStato());
             pstmt.setInt(6, p.getIdProblema());
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 
     @Override
-    public void eliminaProblema(int id) {
+    public void eliminaProblema(int id) throws SQLException {
         String sql = "DELETE FROM Problemi WHERE id_problema = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 }

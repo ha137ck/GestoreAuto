@@ -11,7 +11,7 @@ import java.util.List;
 public class InterventoDAOImpl implements InterventoDAO {
 
     @Override
-    public void inserisciIntervento(Intervento i) {
+    public void inserisciIntervento(Intervento i) throws SQLException {
         String sql = "INSERT INTO Interventi (targa_veicolo, data_intervento, km_al_momento, tipo_intervento, descrizione, costo_totale) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, i.getTargaVeicolo());
@@ -21,11 +21,11 @@ public class InterventoDAOImpl implements InterventoDAO {
             pstmt.setString(5, i.getDescrizione());
             pstmt.setDouble(6, i.getCostoTotale());
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 
     @Override
-    public List<Intervento> getInterventiPerTarga(String targa) {
+    public List<Intervento> getInterventiPerTarga(String targa) throws SQLException {
         List<Intervento> lista = new ArrayList<>();
         String sql = "SELECT * FROM Interventi WHERE targa_veicolo = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -37,12 +37,12 @@ public class InterventoDAOImpl implements InterventoDAO {
                 lista.add(new Intervento(rs.getInt("id_intervento"), rs.getString("targa_veicolo"), data,
                         rs.getInt("km_al_momento"), rs.getString("tipo_intervento"), rs.getString("descrizione"), rs.getDouble("costo_totale")));
             }
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
         return lista;
     }
 
     @Override
-    public void aggiornaIntervento(Intervento i) {
+    public void aggiornaIntervento(Intervento i) throws SQLException {
         String sql = "UPDATE Interventi SET data_intervento = ?, km_al_momento = ?, tipo_intervento = ?, descrizione = ?, costo_totale = ? WHERE id_intervento = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, i.getDataIntervento() != null ? i.getDataIntervento().toString() : null);
@@ -52,15 +52,15 @@ public class InterventoDAOImpl implements InterventoDAO {
             pstmt.setDouble(5, i.getCostoTotale());
             pstmt.setInt(6, i.getIdIntervento());
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 
     @Override
-    public void eliminaIntervento(int idIntervento) {
+    public void eliminaIntervento(int idIntervento) throws SQLException {
         String sql = "DELETE FROM Interventi WHERE id_intervento = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, idIntervento);
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 }

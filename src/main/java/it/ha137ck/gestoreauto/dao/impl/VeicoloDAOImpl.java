@@ -14,7 +14,7 @@ import java.util.List;
 public class VeicoloDAOImpl implements VeicoloDAO {
 
     @Override
-    public void inserisciVeicolo(Veicolo veicolo) {
+    public void inserisciVeicolo(Veicolo veicolo) throws SQLException {
         String sql = "INSERT INTO Veicoli (targa, marca_modello, anno_immatricolazione, alimentazione, chilometraggio, telaio_vin, misura_pneumatici) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
@@ -32,13 +32,11 @@ public class VeicoloDAOImpl implements VeicoloDAO {
             pstmt.executeUpdate();
             System.out.println("Veicolo " + veicolo.getMarcaModello() + " salvato con successo!");
 
-        } catch (SQLException e) {
-            System.err.println("Errore durante il salvataggio: " + e.getMessage());
         }
     }
 
     @Override
-    public List<Veicolo> getTuttiVeicoli() {
+    public List<Veicolo> getTuttiVeicoli() throws SQLException {
         List<Veicolo> listaVeicoli = new ArrayList<>();
         String sql = "SELECT * FROM Veicoli";
 
@@ -59,15 +57,13 @@ public class VeicoloDAOImpl implements VeicoloDAO {
                 listaVeicoli.add(v);
             }
 
-        } catch (SQLException e) {
-            System.err.println("Errore durante la lettura: " + e.getMessage());
         }
 
         return listaVeicoli;
     }
 
     @Override
-    public Veicolo getVeicoloPerTarga(String targa) {
+    public Veicolo getVeicoloPerTarga(String targa) throws SQLException {
         String sql = "SELECT * FROM Veicoli WHERE targa = ?";
         Veicolo veicoloTrovato = null;
 
@@ -88,14 +84,12 @@ public class VeicoloDAOImpl implements VeicoloDAO {
                     );
                 }
             }
-        } catch (SQLException e) {
-            System.err.println("Errore durante la ricerca del veicolo: " + e.getMessage());
         }
         return veicoloTrovato;
     }
 
     @Override
-    public void aggiornaVeicolo(Veicolo veicolo) {
+    public void aggiornaVeicolo(Veicolo veicolo) throws SQLException {
         // Aggiorniamo tutti i campi usando la targa come riferimento (WHERE targa = ?)
         String sql = "UPDATE Veicoli SET marca_modello = ?, anno_immatricolazione = ?, alimentazione = ?, " +
                 "chilometraggio = ?, telaio_vin = ?, misura_pneumatici = ? WHERE targa = ?";
@@ -116,13 +110,11 @@ public class VeicoloDAOImpl implements VeicoloDAO {
                 System.out.println("Veicolo con targa " + veicolo.getTarga() + " aggiornato con successo!");
             }
 
-        } catch (SQLException e) {
-            System.err.println("Errore durante l'aggiornamento del veicolo: " + e.getMessage());
         }
     }
 
     @Override
-    public void eliminaVeicolo(String targa) {
+    public void eliminaVeicolo(String targa) throws SQLException {
         String sql = "DELETE FROM Veicoli WHERE targa = ?";
 
         try (Connection conn = DatabaseManager.connect();
@@ -135,8 +127,6 @@ public class VeicoloDAOImpl implements VeicoloDAO {
                 System.out.println("Veicolo con targa " + targa + " eliminato definitivamente.");
             }
 
-        } catch (SQLException e) {
-            System.err.println("Errore durante l'eliminazione del veicolo: " + e.getMessage());
         }
     }
 

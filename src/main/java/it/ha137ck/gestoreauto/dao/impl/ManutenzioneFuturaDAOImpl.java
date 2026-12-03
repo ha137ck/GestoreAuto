@@ -11,7 +11,7 @@ import java.util.List;
 public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
 
     @Override
-    public void inserisciManutenzione(ManutenzioneFutura m) {
+    public void inserisciManutenzione(ManutenzioneFutura m) throws SQLException {
         String sql = "INSERT INTO ManutenzioniFuture (targa_veicolo, tipo_manutenzione, descrizione, costo_previsto, data_prevista, completata) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, m.getTargaVeicolo());
@@ -21,11 +21,11 @@ public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
             pstmt.setString(5, m.getDataPrevista() != null ? m.getDataPrevista().toString() : null);
             pstmt.setInt(6, m.isCompletata() ? 1 : 0);
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 
     @Override
-    public List<ManutenzioneFutura> getManutenzioniPerTarga(String targa) {
+    public List<ManutenzioneFutura> getManutenzioniPerTarga(String targa) throws SQLException {
         List<ManutenzioneFutura> lista = new ArrayList<>();
         String sql = "SELECT * FROM ManutenzioniFuture WHERE targa_veicolo = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -37,12 +37,12 @@ public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
                 lista.add(new ManutenzioneFutura(rs.getInt("id_manutenzione"), rs.getString("targa_veicolo"), rs.getString("tipo_manutenzione"),
                         rs.getString("descrizione"), rs.getDouble("costo_previsto"), data, rs.getInt("completata") == 1));
             }
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
         return lista;
     }
 
     @Override
-    public void aggiornaManutenzione(ManutenzioneFutura m) {
+    public void aggiornaManutenzione(ManutenzioneFutura m) throws SQLException {
         String sql = "UPDATE ManutenzioniFuture SET tipo_manutenzione = ?, descrizione = ?, costo_previsto = ?, data_prevista = ?, completata = ? WHERE id_manutenzione = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, m.getTipoManutenzione());
@@ -52,15 +52,15 @@ public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
             pstmt.setInt(5, m.isCompletata() ? 1 : 0);
             pstmt.setInt(6, m.getIdManutenzione());
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 
     @Override
-    public void eliminaManutenzione(int id) {
+    public void eliminaManutenzione(int id) throws SQLException {
         String sql = "DELETE FROM ManutenzioniFuture WHERE id_manutenzione = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
-        } catch (SQLException e) { System.err.println("Errore: " + e.getMessage()); }
+        }
     }
 }
