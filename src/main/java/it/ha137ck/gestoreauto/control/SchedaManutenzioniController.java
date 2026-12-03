@@ -29,9 +29,11 @@ public class SchedaManutenzioniController {
     @FXML
     public void initialize() {
         colData.setCellValueFactory(new PropertyValueFactory<>("dataPrevista"));
+        Finestre.colonnaData(colData);
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipoManutenzione"));
         colDescrizione.setCellValueFactory(new PropertyValueFactory<>("descrizione"));
         colCosto.setCellValueFactory(new PropertyValueFactory<>("costoPrevisto"));
+        Finestre.colonnaCosto(colCosto);
         colCompletata.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isCompletata() ? "Sì" : "No"));
     }
 

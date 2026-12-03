@@ -42,7 +42,7 @@ public class FormVeicoloController {
         campoTarga.setText(esistente.getTarga());
         campoTarga.setDisable(true);
         campoMarcaModello.setText(esistente.getMarcaModello());
-        campoAnno.setText(String.valueOf(esistente.getAnnoImmatricolazione()));
+        if (esistente.getAnnoImmatricolazione() != null) campoAnno.setText(String.valueOf(esistente.getAnnoImmatricolazione()));
         comboAlimentazione.setValue(esistente.getAlimentazione());
         campoKm.setText(String.valueOf(esistente.getChilometraggio()));
         campoTelaioVIN.setText(esistente.getTelaioVIN());

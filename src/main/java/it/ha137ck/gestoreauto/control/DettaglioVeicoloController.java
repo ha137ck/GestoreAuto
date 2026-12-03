@@ -31,6 +31,7 @@ public class DettaglioVeicoloController {
 
     public void setVeicolo(Veicolo v) {
         mostra(v);
+        schedaInterventiController.setDopoSalvataggio(this::rileggiVeicolo);
         schedaInterventiController.carica(v.getTarga());
         schedaManutenzioniController.carica(v.getTarga());
         schedaProblemiController.carica(v.getTarga());
@@ -42,7 +43,7 @@ public class DettaglioVeicoloController {
         etichettaVeicolo.setText(v.getTarga() + " – " + v.getMarcaModello());
         valoreTarga.setText(v.getTarga());
         valoreMarcaModello.setText(v.getMarcaModello());
-        valoreAnno.setText(String.valueOf(v.getAnnoImmatricolazione()));
+        valoreAnno.setText(v.getAnnoImmatricolazione() == null ? "—" : String.valueOf(v.getAnnoImmatricolazione()));
         valoreAlimentazione.setText(vuotoSeNullo(v.getAlimentazione()));
         valoreKm.setText(v.getChilometraggio() + " km");
         valoreVIN.setText(vuotoSeNullo(v.getTelaioVIN()));
@@ -59,10 +60,16 @@ public class DettaglioVeicoloController {
             FormVeicoloController form = Finestre.<FormVeicoloController>apriModale("form-veicolo.fxml",
                     "Modifica veicolo", f -> f.prepara(veicolo));
             if (!form.isSalvato()) return;
-            Veicolo aggiornato = veicoloDAO.getVeicoloPerTarga(veicolo.getTarga());
-            if (aggiornato != null) mostra(aggiornato);
+            rileggiVeicolo();
         } catch (IOException e) {
             Finestre.errore("Impossibile aprire il form: " + e.getMessage());
+        }
+    }
+
+    private void rileggiVeicolo() {
+        try {
+            Veicolo aggiornato = veicoloDAO.getVeicoloPerTarga(veicolo.getTarga());
+            if (aggiornato != null) mostra(aggiornato);
         } catch (SQLException e) {
             Finestre.errore("Errore di lettura dal database: " + e.getMessage());
         }

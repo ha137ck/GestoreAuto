@@ -28,6 +28,7 @@ public class SchedaProblemiController {
     @FXML
     public void initialize() {
         colData.setCellValueFactory(new PropertyValueFactory<>("dataSegnalazione"));
+        Finestre.colonnaData(colData);
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipoProblema"));
         colUrgenza.setCellValueFactory(new PropertyValueFactory<>("urgenza"));
         colStato.setCellValueFactory(new PropertyValueFactory<>("stato"));

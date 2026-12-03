@@ -5,10 +5,16 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.text.NumberFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.function.Consumer;
 
 public class Finestre {
@@ -46,5 +52,28 @@ public class Finestre {
         double valore = Double.parseDouble(t);
         if (valore < 0) throw new NumberFormatException("negativo");
         return valore;
+    }
+
+    private static final NumberFormat EURO = NumberFormat.getCurrencyInstance(Locale.ITALY);
+    private static final DateTimeFormatter DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    // Mostra i valori della colonna come "120,00 €"
+    public static <S> void colonnaCosto(TableColumn<S, Object> colonna) {
+        colonna.setCellFactory(c -> new TableCell<>() {
+            @Override protected void updateItem(Object v, boolean vuota) {
+                super.updateItem(v, vuota);
+                setText(vuota || v == null ? null : EURO.format(((Number) v).doubleValue()));
+            }
+        });
+    }
+
+    // Mostra le LocalDate come "03/12/2026"
+    public static <S> void colonnaData(TableColumn<S, Object> colonna) {
+        colonna.setCellFactory(c -> new TableCell<>() {
+            @Override protected void updateItem(Object v, boolean vuota) {
+                super.updateItem(v, vuota);
+                setText(vuota || v == null ? null : ((LocalDate) v).format(DATA));
+            }
+        });
     }
 }

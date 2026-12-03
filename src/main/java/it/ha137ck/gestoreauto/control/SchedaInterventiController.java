@@ -24,14 +24,22 @@ public class SchedaInterventiController {
 
     private final InterventoDAO interventoDAO = new InterventoDAOImpl();
     private String targa;
+    private Runnable dopoSalvataggio = () -> {};
+
+    // Chiamato quando un intervento salvato può aver cambiato i km del veicolo
+    public void setDopoSalvataggio(Runnable r) {
+        dopoSalvataggio = r;
+    }
 
     @FXML
     public void initialize() {
         colData.setCellValueFactory(new PropertyValueFactory<>("dataIntervento"));
+        Finestre.colonnaData(colData);
         colKm.setCellValueFactory(new PropertyValueFactory<>("kmAlMomento"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipoIntervento"));
         colDescrizione.setCellValueFactory(new PropertyValueFactory<>("descrizione"));
         colCosto.setCellValueFactory(new PropertyValueFactory<>("costoTotale"));
+        Finestre.colonnaCosto(colCosto);
     }
 
     public void carica(String targa) {
@@ -82,7 +90,10 @@ public class SchedaInterventiController {
         try {
             FormInterventoController form = Finestre.<FormInterventoController>apriModale("form-intervento.fxml",
                     esistente == null ? "Aggiungi intervento" : "Modifica intervento", f -> f.prepara(targa, esistente));
-            if (form.isSalvato()) ricarica();
+            if (form.isSalvato()) {
+                ricarica();
+                dopoSalvataggio.run();
+            }
         } catch (IOException e) {
             Finestre.errore("Impossibile aprire il form: " + e.getMessage());
         }

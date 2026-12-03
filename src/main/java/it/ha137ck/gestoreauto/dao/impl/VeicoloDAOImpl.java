@@ -23,7 +23,7 @@ public class VeicoloDAOImpl implements VeicoloDAO {
 
             pstmt.setString(1, veicolo.getTarga());
             pstmt.setString(2, veicolo.getMarcaModello());
-            pstmt.setInt(3, veicolo.getAnnoImmatricolazione());
+            pstmt.setObject(3, veicolo.getAnnoImmatricolazione());
             pstmt.setString(4, veicolo.getAlimentazione());
             pstmt.setInt(5, veicolo.getChilometraggio());
             pstmt.setString(6, veicolo.getTelaioVIN());
@@ -48,7 +48,7 @@ public class VeicoloDAOImpl implements VeicoloDAO {
                 Veicolo v = new Veicolo(
                         rs.getString("targa"),
                         rs.getString("marca_modello"),
-                        rs.getInt("anno_immatricolazione"),
+                        anno(rs),
                         rs.getString("alimentazione"),
                         rs.getInt("chilometraggio"),
                         rs.getString("telaio_vin"),
@@ -76,7 +76,7 @@ public class VeicoloDAOImpl implements VeicoloDAO {
                     veicoloTrovato = new Veicolo(
                             rs.getString("targa"),
                             rs.getString("marca_modello"),
-                            rs.getInt("anno_immatricolazione"),
+                            anno(rs),
                             rs.getString("alimentazione"),
                             rs.getInt("chilometraggio"),
                             rs.getString("telaio_vin"),
@@ -98,7 +98,7 @@ public class VeicoloDAOImpl implements VeicoloDAO {
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, veicolo.getMarcaModello());
-            pstmt.setInt(2, veicolo.getAnnoImmatricolazione());
+            pstmt.setObject(2, veicolo.getAnnoImmatricolazione());
             pstmt.setString(3, veicolo.getAlimentazione());
             pstmt.setInt(4, veicolo.getChilometraggio());
             pstmt.setString(5, veicolo.getTelaioVIN());
@@ -131,4 +131,10 @@ public class VeicoloDAOImpl implements VeicoloDAO {
     }
 
 
+
+    // rs.getInt darebbe 0 per NULL
+    private static Integer anno(ResultSet rs) throws SQLException {
+        int anno = rs.getInt("anno_immatricolazione");
+        return rs.wasNull() ? null : anno;
+    }
 }

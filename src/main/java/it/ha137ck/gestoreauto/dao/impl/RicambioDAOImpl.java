@@ -19,8 +19,8 @@ public class RicambioDAOImpl implements RicambioDAO {
             pstmt.setString(3, r.getCodiceOEM());
             pstmt.setString(4, r.getDescrizione());
             pstmt.setDouble(5, r.getCosto());
-            // Uniamo la lista in una stringa divisa da virgola
-            pstmt.setString(6, r.getLinkAcquisto() != null ? String.join(",", r.getLinkAcquisto()) : "");
+            // Virgola come separatore: quelle dentro un URL diventano %2C
+            pstmt.setString(6, r.getLinkAcquisto() != null ? r.getLinkAcquisto().stream().map(l -> l.replace(",", "%2C")).collect(java.util.stream.Collectors.joining(",")) : "");
             pstmt.setInt(7, r.isComprato() ? 1 : 0);
             pstmt.executeUpdate();
         }
@@ -36,7 +36,7 @@ public class RicambioDAOImpl implements RicambioDAO {
             while (rs.next()) {
                 String linksStr = rs.getString("link_acquisto");
                 // Ricostruiamo la lista di stringhe
-                List<String> links = (linksStr != null && !linksStr.isEmpty()) ? new ArrayList<>(Arrays.asList(linksStr.split(","))) : new ArrayList<>();
+                List<String> links = (linksStr != null && !linksStr.isEmpty()) ? Arrays.stream(linksStr.split(",")).map(l -> l.replace("%2C", ",")).collect(java.util.stream.Collectors.toCollection(ArrayList::new)) : new ArrayList<>();
                 lista.add(new Ricambio(rs.getInt("id_ricambio"), rs.getString("targa_veicolo"), rs.getString("nome_ricambio"),
                         rs.getString("codice_oem"), rs.getString("descrizione"), rs.getDouble("costo"), links, rs.getInt("comprato") == 1));
             }
@@ -52,7 +52,7 @@ public class RicambioDAOImpl implements RicambioDAO {
             pstmt.setString(2, r.getCodiceOEM());
             pstmt.setString(3, r.getDescrizione());
             pstmt.setDouble(4, r.getCosto());
-            pstmt.setString(5, r.getLinkAcquisto() != null ? String.join(",", r.getLinkAcquisto()) : "");
+            pstmt.setString(5, r.getLinkAcquisto() != null ? r.getLinkAcquisto().stream().map(l -> l.replace(",", "%2C")).collect(java.util.stream.Collectors.joining(",")) : "");
             pstmt.setInt(6, r.isComprato() ? 1 : 0);
             pstmt.setInt(7, r.getIdRicambio());
             pstmt.executeUpdate();

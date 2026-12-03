@@ -3,6 +3,9 @@ package it.ha137ck.gestoreauto.control;
 import it.ha137ck.gestoreauto.dao.InterventoDAO;
 import it.ha137ck.gestoreauto.dao.impl.InterventoDAOImpl;
 import it.ha137ck.gestoreauto.entity.Intervento;
+import it.ha137ck.gestoreauto.dao.VeicoloDAO;
+import it.ha137ck.gestoreauto.dao.impl.VeicoloDAOImpl;
+import it.ha137ck.gestoreauto.entity.Veicolo;
 import it.ha137ck.gestoreauto.util.Finestre;
 import javafx.fxml.FXML;
 import javafx.scene.control.DatePicker;
@@ -23,6 +26,7 @@ public class FormInterventoController {
     @FXML private Label etichettaErrore;
 
     private final InterventoDAO interventoDAO = new InterventoDAOImpl();
+    private final VeicoloDAO veicoloDAO = new VeicoloDAOImpl();
     private String targa;
     private Intervento esistente;
     private boolean salvato = false;
@@ -71,6 +75,11 @@ public class FormInterventoController {
         try {
             if (esistente == null) interventoDAO.inserisciIntervento(i);
             else interventoDAO.aggiornaIntervento(i);
+            Veicolo v = veicoloDAO.getVeicoloPerTarga(targa);
+            if (v != null && km > v.getChilometraggio()) {
+                v.setChilometraggio(km);
+                veicoloDAO.aggiornaVeicolo(v);
+            }
         } catch (SQLException e) {
             etichettaErrore.setText("Errore del database: " + e.getMessage());
             return;

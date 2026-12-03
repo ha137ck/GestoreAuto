@@ -38,6 +38,7 @@ public class SchedaRicambiController {
         colOem.setCellValueFactory(new PropertyValueFactory<>("codiceOEM"));
         colDescrizione.setCellValueFactory(new PropertyValueFactory<>("descrizione"));
         colCosto.setCellValueFactory(new PropertyValueFactory<>("costo"));
+        Finestre.colonnaCosto(colCosto);
         colComprato.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isComprato() ? "Sì" : "No"));
         colLink.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().getLinkAcquisto().size())));
         // Sotto la tabella: un Hyperlink cliccabile per ogni link del ricambio selezionato

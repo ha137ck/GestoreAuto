@@ -8,7 +8,7 @@ import java.sql.Statement;
 public class DatabaseManager {
 
     // Il nome del file del database portatile
-    private static final String URL = "jdbc:sqlite:gestore_auto.db?foreign_keys=on";
+    private static final String URL = "jdbc:sqlite:" + System.getProperty("gestoreauto.db", "gestore_auto.db") + "?foreign_keys=on";
 
     // Metodo per aprire la connessione
     public static Connection connect() throws SQLException {

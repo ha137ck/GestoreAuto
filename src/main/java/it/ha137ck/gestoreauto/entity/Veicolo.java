@@ -5,14 +5,14 @@ public class Veicolo {
     // attributi
     private String targa; //da usare anche come id univoco
     private String marcaModello;
-    private int annoImmatricolazione;
+    private Integer annoImmatricolazione;
     private String alimentazione;
     private int chilometraggio;
     private String telaioVIN;
     private String misuraPneumatici;
 
     // costruttore
-    public Veicolo(String targa, String marcaModello, int annoImmatricolazione, String alimentazione,
+    public Veicolo(String targa, String marcaModello, Integer annoImmatricolazione, String alimentazione,
                    int chilometraggio, String telaioVIN, String misuraPneumatici) {
         this.targa = targa;
         this.marcaModello = marcaModello;
@@ -37,10 +37,10 @@ public class Veicolo {
     public void setMarcaModello(String marcaModello) {
         this.marcaModello = marcaModello;
     }
-    public int getAnnoImmatricolazione() {
+    public Integer getAnnoImmatricolazione() {
         return annoImmatricolazione;
     }
-    public void setAnnoImmatricolazione(int annoImmatricolazione) {
+    public void setAnnoImmatricolazione(Integer annoImmatricolazione) {
         this.annoImmatricolazione = annoImmatricolazione;
     }
     public String getAlimentazione() {
