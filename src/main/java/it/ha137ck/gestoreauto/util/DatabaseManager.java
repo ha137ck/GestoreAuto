@@ -1,5 +1,8 @@
 package it.ha137ck.gestoreauto.util;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -7,8 +10,21 @@ import java.sql.Statement;
 
 public class DatabaseManager {
 
-    // Il nome del file del database portatile
-    private static final String URL = "jdbc:sqlite:" + System.getProperty("gestoreauto.db", "gestore_auto.db") + "?foreign_keys=on";
+    // Di default il database sta in ~/.gestoreauto/gestore_auto.db (cartella sempre scrivibile, anche per l'app impacchettata);
+    // la proprietà di sistema gestoreauto.db lo sostituisce (la usano i test)
+    private static final String URL = "jdbc:sqlite:" + percorsoDatabase() + "?foreign_keys=on";
+
+    private static String percorsoDatabase() {
+        String personalizzato = System.getProperty("gestoreauto.db");
+        if (personalizzato != null) return personalizzato;
+        Path cartella = Path.of(System.getProperty("user.home"), ".gestoreauto");
+        try {
+            Files.createDirectories(cartella);
+        } catch (IOException e) {
+            throw new IllegalStateException("Impossibile creare la cartella del database: " + cartella, e);
+        }
+        return cartella.resolve("gestore_auto.db").toString();
+    }
 
     // Metodo per aprire la connessione
     public static Connection connect() throws SQLException {
