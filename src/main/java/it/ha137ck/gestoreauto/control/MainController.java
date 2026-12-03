@@ -7,10 +7,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
+import it.ha137ck.gestoreauto.util.Finestre;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -27,7 +24,6 @@ public class MainController {
     @FXML private TableColumn<Veicolo, String> colTarga;
     @FXML private TableColumn<Veicolo, String> colMarca;
     @FXML private TableColumn<Veicolo, Integer> colAnno;
-    @FXML private TableColumn<Veicolo, String> colAlimentazione;
     @FXML private TableColumn<Veicolo, Integer> colKm;
 
     private VeicoloDAO veicoloDAO;
@@ -42,7 +38,6 @@ public class MainController {
         colTarga.setCellValueFactory(new PropertyValueFactory<>("targa"));
         colMarca.setCellValueFactory(new PropertyValueFactory<>("marcaModello"));
         colAnno.setCellValueFactory(new PropertyValueFactory<>("annoImmatricolazione"));
-        colAlimentazione.setCellValueFactory(new PropertyValueFactory<>("alimentazione"));
         colKm.setCellValueFactory(new PropertyValueFactory<>("chilometraggio"));
 
         // 2. Carichiamo i dati
@@ -70,15 +65,10 @@ public class MainController {
     @FXML
     void apriAggiungiVeicolo(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/ha137ck/gestoreauto/fxml/form-veicolo.fxml"));
-            Stage finestra = new Stage();
-            finestra.initModality(Modality.APPLICATION_MODAL);
-            finestra.setTitle("Aggiungi veicolo");
-            finestra.setScene(new Scene(loader.load()));
-            finestra.showAndWait();
-            if (loader.<FormVeicoloController>getController().isSalvato()) caricaDatiTabella();
+            FormVeicoloController form = Finestre.<FormVeicoloController>apriModale("form-veicolo.fxml", "Aggiungi veicolo", null);
+            if (form.isSalvato()) caricaDatiTabella();
         } catch (IOException e) {
-            new Alert(Alert.AlertType.ERROR, "Impossibile aprire il form: " + e.getMessage()).showAndWait();
+            Finestre.errore("Impossibile aprire il form: " + e.getMessage());
         }
     }
 
@@ -86,10 +76,35 @@ public class MainController {
     @FXML
     void gestisciAutoSelezionata(ActionEvent event) {
         Veicolo autoSelezionata = tabellaVeicoli.getSelectionModel().getSelectedItem();
-        if (autoSelezionata != null) {
-            System.out.println("Hai selezionato: " + autoSelezionata.getMarcaModello());
-        } else {
-            System.out.println("Nessuna auto selezionata!");
+        if (autoSelezionata == null) {
+            Finestre.info("Seleziona prima un'auto.");
+            return;
         }
+        try {
+            Finestre.<DettaglioVeicoloController>apriModale("dettaglio-veicolo.fxml", "Gestisci – " + autoSelezionata.getTarga(),
+                    c -> c.setVeicolo(autoSelezionata));
+        } catch (IOException e) {
+            Finestre.errore("Impossibile aprire la schermata: " + e.getMessage());
+        }
+        caricaDatiTabella(); // i dati del veicolo possono essere stati modificati
+    }
+
+    // Metodo scatenato dal click sul bottone "Elimina Auto"
+    @FXML
+    void eliminaAutoSelezionata(ActionEvent event) {
+        Veicolo autoSelezionata = tabellaVeicoli.getSelectionModel().getSelectedItem();
+        if (autoSelezionata == null) {
+            Finestre.info("Seleziona prima un'auto.");
+            return;
+        }
+        if (!Finestre.conferma("Eliminare " + autoSelezionata.getMarcaModello() + " (" + autoSelezionata.getTarga()
+                + ")?\nVerranno eliminati anche tutti gli interventi, le manutenzioni, i problemi e i ricambi associati.")) return;
+        try {
+            veicoloDAO.eliminaVeicolo(autoSelezionata.getTarga());
+        } catch (SQLException e) {
+            Finestre.errore("Errore del database: " + e.getMessage());
+            return;
+        }
+        caricaDatiTabella();
     }
 }

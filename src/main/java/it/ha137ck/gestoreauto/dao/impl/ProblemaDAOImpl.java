@@ -27,7 +27,7 @@ public class ProblemaDAOImpl implements ProblemaDAO {
     @Override
     public List<Problema> getProblemiPerTarga(String targa) throws SQLException {
         List<Problema> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Problemi WHERE targa_veicolo = ?";
+        String sql = "SELECT * FROM Problemi WHERE targa_veicolo = ? ORDER BY data_segnalazione DESC";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, targa);
             ResultSet rs = pstmt.executeQuery();

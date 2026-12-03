@@ -1,0 +1,70 @@
+package it.ha137ck.gestoreauto.control;
+
+import it.ha137ck.gestoreauto.dao.VeicoloDAO;
+import it.ha137ck.gestoreauto.dao.impl.VeicoloDAOImpl;
+import it.ha137ck.gestoreauto.entity.Veicolo;
+import it.ha137ck.gestoreauto.util.Finestre;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+
+import java.io.IOException;
+import java.sql.SQLException;
+
+public class DettaglioVeicoloController {
+
+    @FXML private Label etichettaVeicolo;
+    @FXML private Label valoreTarga;
+    @FXML private Label valoreMarcaModello;
+    @FXML private Label valoreAnno;
+    @FXML private Label valoreAlimentazione;
+    @FXML private Label valoreKm;
+    @FXML private Label valoreVIN;
+    @FXML private Label valorePneumatici;
+    // JavaFX inietta il controller di ogni <fx:include> nel campo "<fx:id>Controller"
+    @FXML private SchedaInterventiController schedaInterventiController;
+    @FXML private SchedaManutenzioniController schedaManutenzioniController;
+    @FXML private SchedaProblemiController schedaProblemiController;
+    @FXML private SchedaRicambiController schedaRicambiController;
+
+    private final VeicoloDAO veicoloDAO = new VeicoloDAOImpl();
+    private Veicolo veicolo;
+
+    public void setVeicolo(Veicolo v) {
+        mostra(v);
+        schedaInterventiController.carica(v.getTarga());
+        schedaManutenzioniController.carica(v.getTarga());
+        schedaProblemiController.carica(v.getTarga());
+        schedaRicambiController.carica(v.getTarga());
+    }
+
+    private void mostra(Veicolo v) {
+        veicolo = v;
+        etichettaVeicolo.setText(v.getTarga() + " – " + v.getMarcaModello());
+        valoreTarga.setText(v.getTarga());
+        valoreMarcaModello.setText(v.getMarcaModello());
+        valoreAnno.setText(String.valueOf(v.getAnnoImmatricolazione()));
+        valoreAlimentazione.setText(vuotoSeNullo(v.getAlimentazione()));
+        valoreKm.setText(v.getChilometraggio() + " km");
+        valoreVIN.setText(vuotoSeNullo(v.getTelaioVIN()));
+        valorePneumatici.setText(vuotoSeNullo(v.getMisuraPneumatici()));
+    }
+
+    private static String vuotoSeNullo(String s) {
+        return s == null || s.isBlank() ? "—" : s;
+    }
+
+    @FXML
+    void modificaVeicolo() {
+        try {
+            FormVeicoloController form = Finestre.<FormVeicoloController>apriModale("form-veicolo.fxml",
+                    "Modifica veicolo", f -> f.prepara(veicolo));
+            if (!form.isSalvato()) return;
+            Veicolo aggiornato = veicoloDAO.getVeicoloPerTarga(veicolo.getTarga());
+            if (aggiornato != null) mostra(aggiornato);
+        } catch (IOException e) {
+            Finestre.errore("Impossibile aprire il form: " + e.getMessage());
+        } catch (SQLException e) {
+            Finestre.errore("Errore di lettura dal database: " + e.getMessage());
+        }
+    }
+}

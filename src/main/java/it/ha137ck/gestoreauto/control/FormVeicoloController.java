@@ -24,6 +24,7 @@ public class FormVeicoloController {
     @FXML private Label etichettaErrore;
 
     private final VeicoloDAO veicoloDAO = new VeicoloDAOImpl();
+    private Veicolo esistente;
     private boolean salvato = false;
 
     @FXML
@@ -33,6 +34,19 @@ public class FormVeicoloController {
 
     public boolean isSalvato() {
         return salvato;
+    }
+
+    // Modalità modifica: precompila i campi e blocca la targa (è la chiave primaria)
+    public void prepara(Veicolo esistente) {
+        this.esistente = esistente;
+        campoTarga.setText(esistente.getTarga());
+        campoTarga.setDisable(true);
+        campoMarcaModello.setText(esistente.getMarcaModello());
+        campoAnno.setText(String.valueOf(esistente.getAnnoImmatricolazione()));
+        comboAlimentazione.setValue(esistente.getAlimentazione());
+        campoKm.setText(String.valueOf(esistente.getChilometraggio()));
+        campoTelaioVIN.setText(esistente.getTelaioVIN());
+        campoMisuraPneumatici.setText(esistente.getMisuraPneumatici());
     }
 
     @FXML
@@ -56,12 +70,17 @@ public class FormVeicoloController {
             return;
         }
         try {
-            if (veicoloDAO.getVeicoloPerTarga(targa) != null) {
-                etichettaErrore.setText("Esiste già un veicolo con targa " + targa + ".");
-                return;
+            Veicolo v = new Veicolo(targa, marcaModello, anno, comboAlimentazione.getValue(), km,
+                    campoTelaioVIN.getText().trim(), campoMisuraPneumatici.getText().trim());
+            if (esistente != null) {
+                veicoloDAO.aggiornaVeicolo(v);
+            } else {
+                if (veicoloDAO.getVeicoloPerTarga(targa) != null) {
+                    etichettaErrore.setText("Esiste già un veicolo con targa " + targa + ".");
+                    return;
+                }
+                veicoloDAO.inserisciVeicolo(v);
             }
-            veicoloDAO.inserisciVeicolo(new Veicolo(targa, marcaModello, anno, comboAlimentazione.getValue(), km,
-                    campoTelaioVIN.getText().trim(), campoMisuraPneumatici.getText().trim()));
         } catch (SQLException e) {
             etichettaErrore.setText("Errore del database: " + e.getMessage());
             return;

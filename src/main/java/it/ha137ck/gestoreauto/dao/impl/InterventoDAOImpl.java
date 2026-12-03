@@ -27,7 +27,7 @@ public class InterventoDAOImpl implements InterventoDAO {
     @Override
     public List<Intervento> getInterventiPerTarga(String targa) throws SQLException {
         List<Intervento> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Interventi WHERE targa_veicolo = ?";
+        String sql = "SELECT * FROM Interventi WHERE targa_veicolo = ? ORDER BY data_intervento DESC";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, targa);
             ResultSet rs = pstmt.executeQuery();

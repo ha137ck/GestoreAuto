@@ -29,7 +29,7 @@ public class RicambioDAOImpl implements RicambioDAO {
     @Override
     public List<Ricambio> getRicambiPerTarga(String targa) throws SQLException {
         List<Ricambio> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Ricambi WHERE targa_veicolo = ?";
+        String sql = "SELECT * FROM Ricambi WHERE targa_veicolo = ? ORDER BY nome_ricambio";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, targa);
             ResultSet rs = pstmt.executeQuery();

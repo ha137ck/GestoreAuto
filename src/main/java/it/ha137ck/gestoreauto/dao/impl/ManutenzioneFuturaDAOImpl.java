@@ -27,7 +27,7 @@ public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
     @Override
     public List<ManutenzioneFutura> getManutenzioniPerTarga(String targa) throws SQLException {
         List<ManutenzioneFutura> lista = new ArrayList<>();
-        String sql = "SELECT * FROM ManutenzioniFuture WHERE targa_veicolo = ?";
+        String sql = "SELECT * FROM ManutenzioniFuture WHERE targa_veicolo = ? ORDER BY data_prevista";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, targa);
             ResultSet rs = pstmt.executeQuery();

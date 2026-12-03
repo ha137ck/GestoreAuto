@@ -29,11 +29,10 @@
     <center>
         <TableView fx:id="tabellaVeicoli" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
             <columns>
-                <TableColumn fx:id="colTarga" prefWidth="120.0" text="Targa" />
-                <TableColumn fx:id="colMarca" prefWidth="250.0" text="Marca e Modello" />
-                <TableColumn fx:id="colAnno" prefWidth="100.0" text="Anno" />
-                <TableColumn fx:id="colAlimentazione" prefWidth="150.0" text="Alimentazione" />
-                <TableColumn fx:id="colKm" prefWidth="120.0" text="Chilometri" />
+                <TableColumn fx:id="colTarga" prefWidth="140.0" text="Targa" />
+                <TableColumn fx:id="colMarca" prefWidth="320.0" text="Marca e Modello" />
+                <TableColumn fx:id="colAnno" prefWidth="120.0" text="Anno" />
+                <TableColumn fx:id="colKm" prefWidth="150.0" text="Chilometri" />
             </columns>
             <BorderPane.margin>
                 <Insets left="20.0" right="20.0" />
@@ -45,6 +44,7 @@
             <children>
                 <Button mnemonicParsing="false" onAction="#apriAggiungiVeicolo" text="Aggiungi Nuova Auto" />
                 <Button mnemonicParsing="false" onAction="#gestisciAutoSelezionata" text="Gestisci Auto Selezionata" />
+                <Button mnemonicParsing="false" onAction="#eliminaAutoSelezionata" text="Elimina Auto" />
             </children>
             <padding>
                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
