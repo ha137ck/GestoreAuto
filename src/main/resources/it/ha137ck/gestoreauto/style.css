@@ -26,6 +26,7 @@
 .etichetta-campo { -fx-text-fill: #8B949E; -fx-font-weight: bold; }
 .valore-campo { -fx-text-fill: #E6EDF3; }
 .errore { -fx-text-fill: #F85149; }
+.avviso { -fx-background-color: #161B22; -fx-border-color: #D29922; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 14; -fx-text-fill: #E3B341; -fx-max-width: infinity; }
 .form { -fx-background-color: #0D1117; -fx-min-width: 480px; }
 .form .grid-pane > .label { -fx-text-fill: #8B949E; }
 

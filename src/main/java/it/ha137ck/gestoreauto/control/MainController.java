@@ -2,7 +2,13 @@ package it.ha137ck.gestoreauto.control;
 
 import it.ha137ck.gestoreauto.dao.VeicoloDAO;
 import it.ha137ck.gestoreauto.dao.impl.VeicoloDAOImpl;
+import it.ha137ck.gestoreauto.dao.impl.ManutenzioneFuturaDAOImpl;
+import it.ha137ck.gestoreauto.entity.ManutenzioneFutura;
 import it.ha137ck.gestoreauto.entity.Veicolo;
+import javafx.scene.control.Label;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -25,6 +31,11 @@ public class MainController {
     @FXML private TableColumn<Veicolo, Integer> colAnno;
     @FXML private TableColumn<Veicolo, Integer> colKm;
 
+    @FXML private Label avvisoScadenze;
+
+    private static final int GIORNI_PREAVVISO = 30;
+    private static final DateTimeFormatter DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
     private VeicoloDAO veicoloDAO;
 
     // Questo metodo viene chiamato in automatico appena la schermata si apre
@@ -41,6 +52,30 @@ public class MainController {
 
         // 2. Carichiamo i dati
         caricaDatiTabella();
+        mostraScadenze();
+    }
+
+    // Riquadro con le manutenzioni scadute o in scadenza entro GIORNI_PREAVVISO giorni; nascosto se non ce ne sono
+    private void mostraScadenze() {
+        LocalDate oggi = LocalDate.now();
+        List<ManutenzioneFutura> scadenze;
+        try {
+            scadenze = new ManutenzioneFuturaDAOImpl().getScadenzeEntro(oggi.plusDays(GIORNI_PREAVVISO));
+        } catch (SQLException e) {
+            Finestre.errore("Errore di lettura dal database: " + e.getMessage());
+            return;
+        }
+        StringBuilder testo = new StringBuilder("Scadenze da controllare:");
+        for (ManutenzioneFutura m : scadenze) {
+            long giorni = ChronoUnit.DAYS.between(oggi, m.getDataPrevista());
+            String quando = giorni < 0 ? "scaduta da " + (-giorni) + " gg"
+                    : giorni == 0 ? "scade oggi" : "scade tra " + giorni + " gg";
+            testo.append("\n• ").append(m.getTargaVeicolo()).append(" – ").append(m.getTipoManutenzione())
+                    .append(" (").append(m.getDataPrevista().format(DATA)).append(", ").append(quando).append(")");
+        }
+        avvisoScadenze.setText(testo.toString());
+        avvisoScadenze.setVisible(!scadenze.isEmpty());
+        avvisoScadenze.setManaged(!scadenze.isEmpty());
     }
 
     private void caricaDatiTabella() {

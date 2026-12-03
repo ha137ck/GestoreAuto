@@ -59,6 +59,19 @@ class FigliDAOTest extends BaseDbTest {
     // ---------- Manutenzioni ----------
 
     @Test
+    void scadenzeEntroIncludonoScaduteEEscludonoCompletateLontaneESenzaData() throws Exception {
+        LocalDate oggi = LocalDate.now();
+        manutenzioni.inserisciManutenzione(new ManutenzioneFutura(0, TARGA, "Scaduta", null, 0, oggi.minusDays(5), false));
+        manutenzioni.inserisciManutenzione(new ManutenzioneFutura(0, TARGA, "Vicina", null, 0, oggi.plusDays(30), false));
+        manutenzioni.inserisciManutenzione(new ManutenzioneFutura(0, TARGA, "Lontana", null, 0, oggi.plusDays(31), false));
+        manutenzioni.inserisciManutenzione(new ManutenzioneFutura(0, TARGA, "Fatta", null, 0, oggi.minusDays(5), true));
+        manutenzioni.inserisciManutenzione(new ManutenzioneFutura(0, TARGA, "SenzaData", null, 0, null, false));
+
+        List<ManutenzioneFutura> scadenze = manutenzioni.getScadenzeEntro(oggi.plusDays(30));
+        assertEquals(List.of("Scaduta", "Vicina"), scadenze.stream().map(ManutenzioneFutura::getTipoManutenzione).toList());
+    }
+
+    @Test
     void manutenzioniCrudEOrdineDallaPiuVicina() throws Exception {
         manutenzioni.inserisciManutenzione(new ManutenzioneFutura(0, TARGA, "Revisione", null, 80, LocalDate.of(2027, 3, 1), false));
         manutenzioni.inserisciManutenzione(new ManutenzioneFutura(0, TARGA, "Cinghia", "Distribuzione", 500, LocalDate.of(2026, 12, 1), false));

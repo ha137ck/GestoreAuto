@@ -31,14 +31,29 @@ public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, targa);
             ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) {
-                String dataStr = rs.getString("data_prevista");
-                LocalDate data = (dataStr != null && !dataStr.isEmpty()) ? LocalDate.parse(dataStr) : null;
-                lista.add(new ManutenzioneFutura(rs.getInt("id_manutenzione"), rs.getString("targa_veicolo"), rs.getString("tipo_manutenzione"),
-                        rs.getString("descrizione"), rs.getDouble("costo_previsto"), data, rs.getInt("completata") == 1));
-            }
+            while (rs.next()) lista.add(daRiga(rs));
         }
         return lista;
+    }
+
+    @Override
+    public List<ManutenzioneFutura> getScadenzeEntro(LocalDate limite) throws SQLException {
+        List<ManutenzioneFutura> lista = new ArrayList<>();
+        // le date sono ISO-8601, quindi il confronto tra stringhe equivale a quello tra date
+        String sql = "SELECT * FROM ManutenzioniFuture WHERE completata = 0 AND data_prevista IS NOT NULL AND data_prevista <> '' AND data_prevista <= ? ORDER BY data_prevista";
+        try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, limite.toString());
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) lista.add(daRiga(rs));
+        }
+        return lista;
+    }
+
+    private ManutenzioneFutura daRiga(ResultSet rs) throws SQLException {
+        String dataStr = rs.getString("data_prevista");
+        LocalDate data = (dataStr != null && !dataStr.isEmpty()) ? LocalDate.parse(dataStr) : null;
+        return new ManutenzioneFutura(rs.getInt("id_manutenzione"), rs.getString("targa_veicolo"), rs.getString("tipo_manutenzione"),
+                rs.getString("descrizione"), rs.getDouble("costo_previsto"), data, rs.getInt("completata") == 1);
     }
 
     @Override
