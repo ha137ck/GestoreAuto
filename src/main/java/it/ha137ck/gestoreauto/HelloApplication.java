@@ -1,6 +1,7 @@
 package it.ha137ck.gestoreauto;
 
 import it.ha137ck.gestoreauto.util.DatabaseManager;
+import it.ha137ck.gestoreauto.util.Finestre;
 import javafx.application.Application;
 import javafx.application.HostServices;
 import javafx.fxml.FXMLLoader;
@@ -18,7 +19,7 @@ public class HelloApplication extends Application {
         servizi = getHostServices();
         DatabaseManager.inizializzaDatabase();
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/it/ha137ck/gestoreauto/fxml/main-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 800, 600);
+        Scene scene = Finestre.tema(new Scene(fxmlLoader.load()));
         stage.setTitle("Gestore Auto Personale");
         stage.setScene(scene);
         stage.show();

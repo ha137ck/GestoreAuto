@@ -8,7 +8,6 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import it.ha137ck.gestoreauto.util.Finestre;
-import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -50,7 +49,7 @@ public class MainController {
         try {
             listaAuto = veicoloDAO.getTuttiVeicoli();
         } catch (SQLException e) {
-            new Alert(Alert.AlertType.ERROR, "Errore di lettura dal database: " + e.getMessage()).showAndWait();
+            Finestre.errore("Errore di lettura dal database: " + e.getMessage());
             return;
         }
 
@@ -81,12 +80,11 @@ public class MainController {
             return;
         }
         try {
-            Finestre.<DettaglioVeicoloController>apriModale("dettaglio-veicolo.fxml", "Gestisci – " + autoSelezionata.getTarga(),
+            Finestre.<DettaglioVeicoloController>naviga(tabellaVeicoli, "dettaglio-veicolo.fxml",
                     c -> c.setVeicolo(autoSelezionata));
         } catch (IOException e) {
             Finestre.errore("Impossibile aprire la schermata: " + e.getMessage());
         }
-        caricaDatiTabella(); // i dati del veicolo possono essere stati modificati
     }
 
     // Metodo scatenato dal click sul bottone "Elimina Auto"

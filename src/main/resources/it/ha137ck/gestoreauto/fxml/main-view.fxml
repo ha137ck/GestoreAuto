@@ -8,47 +8,42 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
 <!-- Il controller specificato qui collegherà la grafica al codice Java -->
-<BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.ha137ck.gestoreauto.control.MainController">
+<BorderPane prefHeight="640.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.ha137ck.gestoreauto.control.MainController">
+    <padding>
+        <Insets bottom="24.0" left="32.0" right="32.0" top="28.0" />
+    </padding>
     <top>
-        <VBox alignment="CENTER" spacing="10.0" BorderPane.alignment="CENTER">
-            <children>
-                <Label text="Il Mio Garage">
-                    <font>
-                        <Font name="System Bold" size="24.0" />
-                    </font>
-                </Label>
-            </children>
-            <padding>
-                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-            </padding>
+        <VBox spacing="4.0" BorderPane.alignment="CENTER_LEFT">
+            <Label styleClass="titolo" text="Il Mio Garage" />
+            <Label styleClass="sottotitolo" text="Seleziona un veicolo per consultarne storico, scadenze, problemi e ricambi" />
+            <BorderPane.margin>
+                <Insets bottom="20.0" />
+            </BorderPane.margin>
         </VBox>
     </top>
     <center>
-        <TableView fx:id="tabellaVeicoli" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+        <TableView fx:id="tabellaVeicoli" BorderPane.alignment="CENTER">
             <columns>
-                <TableColumn fx:id="colTarga" prefWidth="140.0" text="Targa" />
-                <TableColumn fx:id="colMarca" prefWidth="320.0" text="Marca e Modello" />
-                <TableColumn fx:id="colAnno" prefWidth="120.0" text="Anno" />
+                <TableColumn fx:id="colTarga" prefWidth="160.0" text="Targa" />
+                <TableColumn fx:id="colMarca" prefWidth="360.0" text="Marca e Modello" />
+                <TableColumn fx:id="colAnno" prefWidth="130.0" text="Anno" />
                 <TableColumn fx:id="colKm" prefWidth="150.0" text="Chilometri" />
             </columns>
-            <BorderPane.margin>
-                <Insets left="20.0" right="20.0" />
-            </BorderPane.margin>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN" />
+            </columnResizePolicy>
         </TableView>
     </center>
     <bottom>
-        <HBox alignment="CENTER_RIGHT" prefHeight="70.0" prefWidth="800.0" spacing="15.0" BorderPane.alignment="CENTER">
-            <children>
-                <Button mnemonicParsing="false" onAction="#apriAggiungiVeicolo" text="Aggiungi Nuova Auto" />
-                <Button mnemonicParsing="false" onAction="#gestisciAutoSelezionata" text="Gestisci Auto Selezionata" />
-                <Button mnemonicParsing="false" onAction="#eliminaAutoSelezionata" text="Elimina Auto" />
-            </children>
-            <padding>
-                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-            </padding>
+        <HBox alignment="CENTER_RIGHT" spacing="12.0" BorderPane.alignment="CENTER">
+            <Button mnemonicParsing="false" onAction="#eliminaAutoSelezionata" styleClass="pericolo" text="Elimina Auto" />
+            <Button mnemonicParsing="false" onAction="#gestisciAutoSelezionata" styleClass="primario" text="Gestisci Auto Selezionata" />
+            <Button mnemonicParsing="false" onAction="#apriAggiungiVeicolo" styleClass="successo" text="Aggiungi Nuova Auto" />
+            <BorderPane.margin>
+                <Insets top="20.0" />
+            </BorderPane.margin>
         </HBox>
     </bottom>
 </BorderPane>

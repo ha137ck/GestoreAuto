@@ -1,6 +1,7 @@
 package it.ha137ck.gestoreauto.util;
 
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -21,28 +22,59 @@ public class Finestre {
 
     // Apre un FXML come finestra modale; "prepara" riceve il controller prima della visualizzazione
     public static <C> C apriModale(String fxml, String titolo, Consumer<C> prepara) throws IOException {
-        FXMLLoader loader = new FXMLLoader(Finestre.class.getResource("/it/ha137ck/gestoreauto/fxml/" + fxml));
+        FXMLLoader loader = carica(fxml);
         Parent radice = loader.load();
         C controller = loader.getController();
         if (prepara != null) prepara.accept(controller);
         Stage finestra = new Stage();
         finestra.initModality(Modality.APPLICATION_MODAL);
         finestra.setTitle(titolo);
-        finestra.setScene(new Scene(radice));
+        finestra.setScene(tema(new Scene(radice)));
         finestra.showAndWait();
         return controller;
     }
 
+    // Sostituisce il contenuto della finestra che contiene "origine" (stessa Scene, quindi stesso style.css)
+    public static <C> C naviga(Node origine, String fxml, Consumer<C> prepara) throws IOException {
+        FXMLLoader loader = carica(fxml);
+        Parent radice = loader.load();
+        C controller = loader.getController();
+        if (prepara != null) prepara.accept(controller);
+        origine.getScene().setRoot(radice);
+        return controller;
+    }
+
+    private static FXMLLoader carica(String fxml) {
+        return new FXMLLoader(Finestre.class.getResource("/it/ha137ck/gestoreauto/fxml/" + fxml));
+    }
+
+    private static final String FOGLIO_STILE = Finestre.class.getResource("/it/ha137ck/gestoreauto/style.css").toExternalForm();
+
+    // Applica il tema scuro (style.css) alla scena
+    public static Scene tema(Scene scena) {
+        scena.getStylesheets().add(FOGLIO_STILE);
+        return scena;
+    }
+
+    // Alert con il tema scuro, senza intestazione né icona di default
+    private static Alert alert(Alert.AlertType tipo, String messaggio) {
+        Alert a = new Alert(tipo, messaggio);
+        a.setHeaderText(null);
+        a.setGraphic(null);
+        a.getDialogPane().getStylesheets().add(FOGLIO_STILE);
+        return a;
+    }
+
     public static void errore(String messaggio) {
-        new Alert(Alert.AlertType.ERROR, messaggio).showAndWait();
+        alert(Alert.AlertType.ERROR, messaggio).showAndWait();
     }
 
     public static void info(String messaggio) {
-        new Alert(Alert.AlertType.INFORMATION, messaggio).showAndWait();
+        alert(Alert.AlertType.INFORMATION, messaggio).showAndWait();
     }
 
     public static boolean conferma(String messaggio) {
-        return new Alert(Alert.AlertType.CONFIRMATION, messaggio).showAndWait().filter(b -> b == ButtonType.OK).isPresent();
+        return alert(Alert.AlertType.CONFIRMATION, messaggio).showAndWait().filter(b -> b == ButtonType.OK).isPresent();
     }
 
     // Costo con virgola o punto; campo vuoto = 0; lancia NumberFormatException se non numerico o negativo

@@ -10,48 +10,49 @@
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.ha137ck.gestoreauto.control.DettaglioVeicoloController">
+<BorderPane prefHeight="640.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.ha137ck.gestoreauto.control.DettaglioVeicoloController">
     <top>
-        <Label fx:id="etichettaVeicolo" BorderPane.alignment="CENTER_LEFT">
-            <font>
-                <Font name="System Bold" size="20.0" />
-            </font>
+        <VBox alignment="CENTER_LEFT" spacing="12.0">
             <padding>
-                <Insets bottom="10.0" left="20.0" right="20.0" top="15.0" />
+                <Insets bottom="8.0" left="24.0" right="24.0" top="24.0" />
             </padding>
-        </Label>
+            <Button onAction="#tornaAlGarage" text="← Torna al Garage" />
+            <Label fx:id="etichettaVeicolo" styleClass="titolo-sezione" />
+        </VBox>
     </top>
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE">
             <Tab text="Dettagli Veicolo">
-                <VBox spacing="15.0">
+                <VBox spacing="16.0">
                     <padding>
-                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                     </padding>
-                    <GridPane hgap="15.0" vgap="10.0">
+                    <GridPane hgap="20.0" styleClass="card" vgap="14.0">
+                        <padding>
+                            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+                        </padding>
                         <columnConstraints>
                             <ColumnConstraints minWidth="170.0" />
                             <ColumnConstraints hgrow="ALWAYS" />
                         </columnConstraints>
-                        <Label style="-fx-font-weight: bold;" text="Targa" GridPane.rowIndex="0" />
-                        <Label fx:id="valoreTarga" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                        <Label style="-fx-font-weight: bold;" text="Marca e Modello" GridPane.rowIndex="1" />
-                        <Label fx:id="valoreMarcaModello" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <Label style="-fx-font-weight: bold;" text="Anno immatricolazione" GridPane.rowIndex="2" />
-                        <Label fx:id="valoreAnno" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <Label style="-fx-font-weight: bold;" text="Alimentazione" GridPane.rowIndex="3" />
-                        <Label fx:id="valoreAlimentazione" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <Label style="-fx-font-weight: bold;" text="Chilometraggio" GridPane.rowIndex="4" />
-                        <Label fx:id="valoreKm" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                        <Label style="-fx-font-weight: bold;" text="Telaio (VIN)" GridPane.rowIndex="5" />
-                        <Label fx:id="valoreVIN" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                        <Label style="-fx-font-weight: bold;" text="Misura pneumatici" GridPane.rowIndex="6" />
-                        <Label fx:id="valorePneumatici" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        <Label styleClass="etichetta-campo" text="Targa" GridPane.rowIndex="0" />
+                        <Label styleClass="valore-campo" fx:id="valoreTarga" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label styleClass="etichetta-campo" text="Marca e Modello" GridPane.rowIndex="1" />
+                        <Label styleClass="valore-campo" fx:id="valoreMarcaModello" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label styleClass="etichetta-campo" text="Anno immatricolazione" GridPane.rowIndex="2" />
+                        <Label styleClass="valore-campo" fx:id="valoreAnno" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label styleClass="etichetta-campo" text="Alimentazione" GridPane.rowIndex="3" />
+                        <Label styleClass="valore-campo" fx:id="valoreAlimentazione" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Label styleClass="etichetta-campo" text="Chilometraggio" GridPane.rowIndex="4" />
+                        <Label styleClass="valore-campo" fx:id="valoreKm" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Label styleClass="etichetta-campo" text="Telaio (VIN)" GridPane.rowIndex="5" />
+                        <Label styleClass="valore-campo" fx:id="valoreVIN" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <Label styleClass="etichetta-campo" text="Misura pneumatici" GridPane.rowIndex="6" />
+                        <Label styleClass="valore-campo" fx:id="valorePneumatici" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                     </GridPane>
                     <HBox>
-                        <Button onAction="#modificaVeicolo" text="Modifica Dati Veicolo" />
+                        <Button onAction="#modificaVeicolo" styleClass="primario" text="Modifica Dati Veicolo" />
                     </HBox>
                 </VBox>
             </Tab>

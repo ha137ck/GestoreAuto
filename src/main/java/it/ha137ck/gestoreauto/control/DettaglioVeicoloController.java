@@ -54,6 +54,16 @@ public class DettaglioVeicoloController {
         return s == null || s.isBlank() ? "—" : s;
     }
 
+    // La schermata principale si ricarica da zero, quindi mostra i dati appena modificati
+    @FXML
+    void tornaAlGarage() {
+        try {
+            Finestre.naviga(etichettaVeicolo, "main-view.fxml", null);
+        } catch (IOException e) {
+            Finestre.errore("Impossibile tornare al garage: " + e.getMessage());
+        }
+    }
+
     @FXML
     void modificaVeicolo() {
         try {
