@@ -12,20 +12,27 @@ import java.time.LocalDate;
 
 public class DatabaseManager {
 
-    // Di default il database sta in ~/.gestoreauto/gestore_auto.db (cartella sempre scrivibile, anche per l'app impacchettata);
-    // la proprietà di sistema gestoreauto.db lo sostituisce (la usano i test)
+    // Cartella dei dati (database e foto): ~/.gestoreauto per l'app impacchettata (il launcher di jpackage imposta
+    // jpackage.app-path), ~/.gestoreauto/sviluppo da IntelliJ o javafx:run, così le prove non finiscono nei dati veri
+    public static final Path CARTELLA_DATI = cartellaDati();
+
+    // La proprietà di sistema gestoreauto.db sostituisce il file del database (la usano i test)
     private static final String URL = "jdbc:sqlite:" + percorsoDatabase() + "?foreign_keys=on";
+
+    private static Path cartellaDati() {
+        Path base = Path.of(System.getProperty("user.home"), ".gestoreauto");
+        return System.getProperty("jpackage.app-path") != null ? base : base.resolve("sviluppo");
+    }
 
     private static String percorsoDatabase() {
         String personalizzato = System.getProperty("gestoreauto.db");
         if (personalizzato != null) return personalizzato;
-        Path cartella = Path.of(System.getProperty("user.home"), ".gestoreauto");
         try {
-            Files.createDirectories(cartella);
+            Files.createDirectories(CARTELLA_DATI);
         } catch (IOException e) {
-            throw new IllegalStateException("Impossibile creare la cartella del database: " + cartella, e);
+            throw new IllegalStateException("Impossibile creare la cartella del database: " + CARTELLA_DATI, e);
         }
-        return cartella.resolve("gestore_auto.db").toString();
+        return CARTELLA_DATI.resolve("gestore_auto.db").toString();
     }
 
     // Metodo per aprire la connessione

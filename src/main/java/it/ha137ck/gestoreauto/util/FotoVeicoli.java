@@ -7,11 +7,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
-// Le foto stanno fuori dal database, in ~/.gestoreauto/foto/<targa>.img (nessuna modifica allo schema)
+// Le foto stanno fuori dal database, in <cartella dati>/foto/<targa>.img (nessuna modifica allo schema)
 public class FotoVeicoli {
 
     private static Path file(String targa) {
-        return Path.of(System.getProperty("user.home"), ".gestoreauto", "foto", targa.replaceAll("[^A-Za-z0-9_-]", "_") + ".img");
+        return DatabaseManager.CARTELLA_DATI.resolve("foto").resolve(targa.replaceAll("[^A-Za-z0-9_-]", "_") + ".img");
     }
 
     // null se il veicolo non ha foto o il file non è un'immagine valida; il lato massimo limita la memoria usata
