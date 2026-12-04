@@ -19,6 +19,37 @@
     -fx-font-size: 14px;
 }
 
+/* Finestra principale senza decorazioni: contorno e barra del titolo personalizzata */
+.guscio { -fx-background-color: #0D1117; -fx-border-color: #30363D; -fx-border-width: 1; -fx-background-radius: 16; -fx-border-radius: 16; }
+.massimizzata .guscio { -fx-border-width: 0; -fx-background-radius: 0; -fx-border-radius: 0; }
+/* root della finestra principale: margine trasparente in cui sfuma l'ombra (sparisce a schermo intero) */
+.involucro { -fx-background-color: transparent; -fx-padding: 14; }
+.involucro.massimizzata { -fx-padding: 0; }
+.ombra { -fx-background-color: black; -fx-background-radius: 16; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 22, 0.1, 0, 5); }
+/* anteprima dell'aggancio ai bordi dello schermo (finestra trasparente a parte) */
+.anteprima { -fx-background-color: transparent; }
+.anteprima-aggancio { -fx-background-color: rgba(47, 129, 247, 0.22); -fx-border-color: rgba(47, 129, 247, 0.75); -fx-border-width: 2; -fx-background-radius: 12; -fx-border-radius: 12; }
+.involucro.massimizzata .ombra { -fx-background-color: transparent; -fx-effect: null; }
+.barra-titolo { -fx-background-color: #161B22; -fx-background-radius: 15 15 0 0; -fx-padding: 0 0 0 12; -fx-border-color: transparent transparent #30363D transparent; }
+.massimizzata .guscio .barra-titolo { -fx-background-radius: 0; }
+.button.pulsante-barra.pulsante-chiudi { -fx-background-radius: 0 15 0 0; }
+.massimizzata .guscio .button.pulsante-barra.pulsante-chiudi { -fx-background-radius: 0; }
+.titolo-finestra { -fx-text-fill: #E6EDF3; -fx-font-weight: bold; -fx-font-size: 13px; }
+.button.pulsante-barra {
+    -fx-background-color: transparent; -fx-background-radius: 0; -fx-border-color: transparent;
+    -fx-padding: 0; -fx-min-width: 46px; -fx-pref-width: 46px; -fx-pref-height: 40px;
+}
+.button.pulsante-barra:hover { -fx-background-color: #21262D; }
+.button.pulsante-barra:pressed { -fx-background-color: #30363D; }
+.button.pulsante-barra.pulsante-chiudi:hover { -fx-background-color: #DA3633; }
+.ico-riduci, .ico-massimizza, .ico-ripristina, .ico-chiudi { -fx-background-color: #8B949E; -fx-min-width: 10px; -fx-pref-width: 10px; -fx-max-width: 10px; -fx-min-height: 10px; -fx-pref-height: 10px; -fx-max-height: 10px; }
+.ico-riduci { -fx-shape: "M0 0H10V1H0Z"; -fx-min-height: 1px; -fx-pref-height: 1px; -fx-max-height: 1px; }
+.ico-massimizza { -fx-shape: "M0 0H10V10H0Z M1 1V9H9V1Z"; }
+.ico-ripristina { -fx-shape: "M0 2H8V10H0Z M1 3V9H7V3Z M2 0H10V8H8V1H2Z"; }
+.ico-chiudi { -fx-shape: "M1 0L5 4L9 0L10 1L6 5L10 9L9 10L5 6L1 10L0 9L4 5L0 1Z"; }
+.button.pulsante-barra:hover .ico-riduci, .button.pulsante-barra:hover .ico-massimizza,
+.button.pulsante-barra:hover .ico-ripristina, .button.pulsante-barra:hover .ico-chiudi { -fx-background-color: white; }
+
 .label { -fx-text-fill: #E6EDF3; }
 .titolo { -fx-font-size: 28px; -fx-font-weight: bold; }
 .titolo-sezione { -fx-font-size: 22px; -fx-font-weight: bold; }
