@@ -3,10 +3,7 @@ package it.ha137ck.gestoreauto.control;
 import it.ha137ck.gestoreauto.dao.InterventoDAO;
 import it.ha137ck.gestoreauto.dao.impl.InterventoDAOImpl;
 import it.ha137ck.gestoreauto.entity.Intervento;
-import it.ha137ck.gestoreauto.dao.VeicoloDAO;
-import it.ha137ck.gestoreauto.dao.impl.VeicoloDAOImpl;
-import it.ha137ck.gestoreauto.entity.Veicolo;
-import it.ha137ck.gestoreauto.util.Finestre;
+import it.ha137ck.gestoreauto.util.Controlli;
 import javafx.fxml.FXML;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -26,7 +23,6 @@ public class FormInterventoController {
     @FXML private Label etichettaErrore;
 
     private final InterventoDAO interventoDAO = new InterventoDAOImpl();
-    private final VeicoloDAO veicoloDAO = new VeicoloDAOImpl();
     private String targa;
     private Intervento esistente;
     private boolean salvato = false;
@@ -52,34 +48,18 @@ public class FormInterventoController {
 
     @FXML
     void salva() {
-        String tipo = campoTipo.getText().trim();
-        if (campoData.getValue() == null || tipo.isEmpty()) {
-            etichettaErrore.setText("Data e Tipo sono obbligatori.");
-            return;
-        }
-        int km;
-        double costo;
-        try {
-            km = Integer.parseInt(campoKm.getText().trim());
-            costo = Finestre.parseCosto(campoCosto.getText());
-        } catch (NumberFormatException e) {
-            etichettaErrore.setText("Km (intero) e costo devono essere numeri non negativi.");
-            return;
-        }
-        if (km < 0) {
-            etichettaErrore.setText("I km non possono essere negativi.");
-            return;
-        }
-        Intervento i = new Intervento(esistente == null ? 0 : esistente.getIdIntervento(), targa, campoData.getValue(),
+        Controlli c = new Controlli();
+        LocalDate data = c.data(campoData, "Data: scegli la data dell'intervento.");
+        Integer km = c.intero(campoKm, 0, Integer.MAX_VALUE, "Km al momento: inserisci un numero intero non negativo (es. 85000).");
+        String tipo = c.testo(campoTipo, "Tipo: è obbligatorio.");
+        double costo = c.costo(campoCosto, "Costo totale: inserisci un importo non negativo (es. 120,50) o lascia vuoto.");
+        if (!c.ok(etichettaErrore)) return;
+        Intervento i = new Intervento(esistente == null ? 0 : esistente.getIdIntervento(), targa, data,
                 km, tipo, campoDescrizione.getText().trim(), costo);
         try {
+            // il DAO alza anche i km del veicolo, nella stessa transazione
             if (esistente == null) interventoDAO.inserisciIntervento(i);
             else interventoDAO.aggiornaIntervento(i);
-            Veicolo v = veicoloDAO.getVeicoloPerTarga(targa);
-            if (v != null && km > v.getChilometraggio()) {
-                v.setChilometraggio(km);
-                veicoloDAO.aggiornaVeicolo(v);
-            }
         } catch (SQLException e) {
             etichettaErrore.setText("Errore del database: " + e.getMessage());
             return;

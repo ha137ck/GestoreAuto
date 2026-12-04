@@ -3,6 +3,7 @@ package it.ha137ck.gestoreauto.control;
 import it.ha137ck.gestoreauto.dao.ProblemaDAO;
 import it.ha137ck.gestoreauto.dao.impl.ProblemaDAOImpl;
 import it.ha137ck.gestoreauto.entity.Problema;
+import it.ha137ck.gestoreauto.util.Controlli;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -58,13 +59,12 @@ public class FormProblemaController {
 
     @FXML
     void salva() {
-        String tipo = campoTipo.getText().trim();
-        if (tipo.isEmpty() || campoData.getValue() == null) {
-            etichettaErrore.setText("Tipo e Data segnalazione sono obbligatori.");
-            return;
-        }
+        Controlli c = new Controlli();
+        String tipo = c.testo(campoTipo, "Tipo: è obbligatorio.");
+        LocalDate data = c.data(campoData, "Data segnalazione: scegli una data.");
+        if (!c.ok(etichettaErrore)) return;
         Problema p = new Problema(esistente == null ? 0 : esistente.getIdProblema(), targa, tipo,
-                campoDescrizione.getText().trim(), campoData.getValue(), comboUrgenza.getValue(), comboStato.getValue(),
+                campoDescrizione.getText().trim(), data, comboUrgenza.getValue(), comboStato.getValue(),
                 campoCodiceErrore.getText().trim());
         try {
             if (esistente == null) problemaDAO.inserisciProblema(p);

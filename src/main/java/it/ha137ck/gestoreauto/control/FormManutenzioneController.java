@@ -3,7 +3,7 @@ package it.ha137ck.gestoreauto.control;
 import it.ha137ck.gestoreauto.dao.ManutenzioneFuturaDAO;
 import it.ha137ck.gestoreauto.dao.impl.ManutenzioneFuturaDAOImpl;
 import it.ha137ck.gestoreauto.entity.ManutenzioneFutura;
-import it.ha137ck.gestoreauto.util.Finestre;
+import it.ha137ck.gestoreauto.util.Controlli;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.DatePicker;
@@ -12,6 +12,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
 
 public class FormManutenzioneController {
 
@@ -45,20 +46,13 @@ public class FormManutenzioneController {
 
     @FXML
     void salva() {
-        String tipo = campoTipo.getText().trim();
-        if (tipo.isEmpty() || campoData.getValue() == null) {
-            etichettaErrore.setText("Tipo e Data prevista sono obbligatori.");
-            return;
-        }
-        double costo;
-        try {
-            costo = Finestre.parseCosto(campoCosto.getText());
-        } catch (NumberFormatException e) {
-            etichettaErrore.setText("Il costo deve essere un numero non negativo.");
-            return;
-        }
+        Controlli c = new Controlli();
+        String tipo = c.testo(campoTipo, "Tipo: è obbligatorio.");
+        LocalDate data = c.data(campoData, "Data prevista: scegli una data.");
+        double costo = c.costo(campoCosto, "Costo previsto: inserisci un importo non negativo (es. 120,50) o lascia vuoto.");
+        if (!c.ok(etichettaErrore)) return;
         ManutenzioneFutura m = new ManutenzioneFutura(esistente == null ? 0 : esistente.getIdManutenzione(), targa, tipo,
-                campoDescrizione.getText().trim(), costo, campoData.getValue(), checkCompletata.isSelected());
+                campoDescrizione.getText().trim(), costo, data, checkCompletata.isSelected());
         try {
             if (esistente == null) manutenzioneDAO.inserisciManutenzione(m);
             else manutenzioneDAO.aggiornaManutenzione(m);

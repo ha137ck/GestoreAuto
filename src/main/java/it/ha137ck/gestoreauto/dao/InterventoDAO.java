@@ -6,6 +6,7 @@ import java.util.List;
 
 public interface InterventoDAO {
 
+    // inserisci e aggiorna alzano anche i km del veicolo se quelli dell'intervento sono maggiori (stessa transazione)
     void inserisciIntervento(Intervento intervento) throws SQLException;
     List<Intervento> getInterventiPerTarga(String targa) throws SQLException;
     // interventi di tutti i veicoli, dal più recente

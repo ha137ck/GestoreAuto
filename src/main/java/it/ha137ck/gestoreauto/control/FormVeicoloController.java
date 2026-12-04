@@ -3,6 +3,7 @@ package it.ha137ck.gestoreauto.control;
 import it.ha137ck.gestoreauto.dao.VeicoloDAO;
 import it.ha137ck.gestoreauto.dao.impl.VeicoloDAOImpl;
 import it.ha137ck.gestoreauto.entity.Veicolo;
+import it.ha137ck.gestoreauto.util.Controlli;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -50,24 +51,13 @@ public class FormVeicoloController {
 
     @FXML
     void salva() {
-        String targa = campoTarga.getText().trim().toUpperCase();
-        String marcaModello = campoMarcaModello.getText().trim();
-        if (targa.isEmpty() || marcaModello.isEmpty()) {
-            etichettaErrore.setText("Targa e Marca/Modello sono obbligatori.");
-            return;
-        }
-        int anno, km;
-        try {
-            anno = Integer.parseInt(campoAnno.getText().trim());
-            km = Integer.parseInt(campoKm.getText().trim());
-        } catch (NumberFormatException e) {
-            etichettaErrore.setText("Anno e chilometraggio devono essere numeri interi.");
-            return;
-        }
-        if (anno < 1886 || anno > Year.now().getValue() + 1 || km < 0) {
-            etichettaErrore.setText("Anno o chilometraggio non validi.");
-            return;
-        }
+        Controlli c = new Controlli();
+        String targa = c.testo(campoTarga, "Targa: è obbligatoria.").toUpperCase();
+        String marcaModello = c.testo(campoMarcaModello, "Marca e Modello: è obbligatorio.");
+        int annoMassimo = Year.now().getValue() + 1;
+        Integer anno = c.intero(campoAnno, 1886, annoMassimo, "Anno immatricolazione: inserisci un anno tra 1886 e " + annoMassimo + ".");
+        Integer km = c.intero(campoKm, 0, Integer.MAX_VALUE, "Chilometraggio: inserisci un numero intero non negativo (es. 85000).");
+        if (!c.ok(etichettaErrore)) return;
         try {
             Veicolo v = new Veicolo(targa, marcaModello, anno, comboAlimentazione.getValue(), km,
                     campoTelaioVIN.getText().trim(), campoMisuraPneumatici.getText().trim());
@@ -75,7 +65,9 @@ public class FormVeicoloController {
                 veicoloDAO.aggiornaVeicolo(v);
             } else {
                 if (veicoloDAO.getVeicoloPerTarga(targa) != null) {
-                    etichettaErrore.setText("Esiste già un veicolo con targa " + targa + ".");
+                    Controlli duplicata = new Controlli();
+                    duplicata.segna(campoTarga, "Targa: esiste già un veicolo con targa " + targa + ".");
+                    duplicata.ok(etichettaErrore);
                     return;
                 }
                 veicoloDAO.inserisciVeicolo(v);

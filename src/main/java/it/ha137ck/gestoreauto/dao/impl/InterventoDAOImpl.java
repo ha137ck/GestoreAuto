@@ -18,12 +18,26 @@ public class InterventoDAOImpl implements InterventoDAO {
     public void inserisciIntervento(Intervento i) throws SQLException {
         String sql = "INSERT INTO Interventi (targa_veicolo, data_intervento, km_al_momento, tipo_intervento, descrizione, costo_totale) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            conn.setAutoCommit(false);
             pstmt.setString(1, i.getTargaVeicolo());
             pstmt.setString(2, Objects.toString(i.getDataIntervento(), null));
             pstmt.setInt(3, i.getKmAlMomento());
             pstmt.setString(4, i.getTipoIntervento());
             pstmt.setString(5, i.getDescrizione());
             pstmt.setDouble(6, i.getCostoTotale());
+            pstmt.executeUpdate();
+            aggiornaKmVeicolo(conn, i);
+            conn.commit();
+        }
+    }
+
+    // Stessa transazione dell'intervento: se una delle due scritture fallisce, la chiusura senza commit annulla tutto
+    private static void aggiornaKmVeicolo(Connection conn, Intervento i) throws SQLException {
+        try (PreparedStatement pstmt = conn.prepareStatement(
+                "UPDATE Veicoli SET chilometraggio = ? WHERE targa = ? AND chilometraggio < ?")) {
+            pstmt.setInt(1, i.getKmAlMomento());
+            pstmt.setString(2, i.getTargaVeicolo());
+            pstmt.setInt(3, i.getKmAlMomento());
             pstmt.executeUpdate();
         }
     }
@@ -58,6 +72,7 @@ public class InterventoDAOImpl implements InterventoDAO {
     public void aggiornaIntervento(Intervento i) throws SQLException {
         String sql = "UPDATE Interventi SET data_intervento = ?, km_al_momento = ?, tipo_intervento = ?, descrizione = ?, costo_totale = ? WHERE id_intervento = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            conn.setAutoCommit(false);
             pstmt.setString(1, Objects.toString(i.getDataIntervento(), null));
             pstmt.setInt(2, i.getKmAlMomento());
             pstmt.setString(3, i.getTipoIntervento());
@@ -65,6 +80,8 @@ public class InterventoDAOImpl implements InterventoDAO {
             pstmt.setDouble(5, i.getCostoTotale());
             pstmt.setInt(6, i.getIdIntervento());
             pstmt.executeUpdate();
+            aggiornaKmVeicolo(conn, i);
+            conn.commit();
         }
     }
 

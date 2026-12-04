@@ -3,7 +3,7 @@ package it.ha137ck.gestoreauto.control;
 import it.ha137ck.gestoreauto.dao.RicambioDAO;
 import it.ha137ck.gestoreauto.dao.impl.RicambioDAOImpl;
 import it.ha137ck.gestoreauto.entity.Ricambio;
-import it.ha137ck.gestoreauto.util.Finestre;
+import it.ha137ck.gestoreauto.util.Controlli;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -49,18 +49,10 @@ public class FormRicambioController {
 
     @FXML
     void salva() {
-        String nome = campoNome.getText().trim();
-        if (nome.isEmpty()) {
-            etichettaErrore.setText("Il nome del ricambio è obbligatorio.");
-            return;
-        }
-        double costo;
-        try {
-            costo = Finestre.parseCosto(campoCosto.getText());
-        } catch (NumberFormatException e) {
-            etichettaErrore.setText("Il costo deve essere un numero non negativo.");
-            return;
-        }
+        Controlli c = new Controlli();
+        String nome = c.testo(campoNome, "Nome: è obbligatorio.");
+        double costo = c.costo(campoCosto, "Costo: inserisci un importo non negativo (es. 120,50) o lascia vuoto.");
+        if (!c.ok(etichettaErrore)) return;
         // Lista modificabile, una riga = un link (il DAO li salva separati da virgola)
         List<String> link = new ArrayList<>();
         Arrays.stream(campoLink.getText().split("\\R")).map(String::trim).filter(s -> !s.isEmpty()).forEach(link::add);

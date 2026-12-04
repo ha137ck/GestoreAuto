@@ -80,14 +80,16 @@ public class RicambioDAOImpl implements RicambioDAO {
         }
     }
 
-    // Virgola come separatore: quelle dentro un URL diventano %2C
+    // Virgola come separatore: dentro un URL "%" diventa %25 e "," diventa %2C, così un %2C già presente torna identico
     private static String codificaLink(List<String> link) {
-        return link == null ? "" : link.stream().map(l -> l.replace(",", "%2C")).collect(Collectors.joining(","));
+        return link == null ? "" : link.stream().map(l -> l.replace("%", "%25").replace(",", "%2C")).collect(Collectors.joining(","));
     }
 
     // Lista modificabile (la scheda e il form possono cambiarla)
     private static List<String> decodificaLink(String testo) {
         if (testo == null || testo.isEmpty()) return new ArrayList<>();
-        return Arrays.stream(testo.split(",")).map(l -> l.replace("%2C", ",")).collect(Collectors.toCollection(ArrayList::new));
+        return Arrays.stream(testo.split(","))
+                .map(l -> l.replace("%2C", ",").replace("%25", "%"))
+                .collect(Collectors.toCollection(ArrayList::new));
     }
 }
