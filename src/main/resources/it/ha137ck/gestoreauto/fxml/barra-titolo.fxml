@@ -15,7 +15,7 @@
     <leading>
         <HBox alignment="CENTER_LEFT" spacing="10.0" mouseTransparent="true" styleClass="barra-titolo-sinistra">
             <ImageView fx:id="icona" fitHeight="24.0" fitWidth="24.0" preserveRatio="true" />
-            <Label styleClass="titolo-finestra" text="Gestore Auto Personale" />
+            <Label styleClass="titolo-finestra" text="Gestore Auto" />
         </HBox>
     </leading>
     <trailing>

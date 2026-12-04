@@ -40,7 +40,7 @@ public class HelloApplication extends Application {
         // con il contenuto anche nella zona della barra del titolo
         stage.initStyle(StageStyle.EXTENDED);
         HeaderBar.setPrefButtonHeight(stage, 0); // niente pulsanti di sistema: usiamo i nostri (barra-titolo.fxml)
-        stage.setTitle("Gestore Auto Personale"); // nome nella barra delle applicazioni
+        stage.setTitle("Gestore Auto"); // nome nella barra delle applicazioni
         stage.getIcons().add(Finestre.icona());
         stage.setMinWidth(1000);
         stage.setMinHeight(640);
