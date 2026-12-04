@@ -13,7 +13,7 @@
     </padding>
     <TableView fx:id="tabella" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colData" prefWidth="100.0" text="Data" />
+            <TableColumn fx:id="colData" prefWidth="125.0" text="Data" />
             <TableColumn fx:id="colKm" prefWidth="90.0" text="Km" />
             <TableColumn fx:id="colTipo" prefWidth="150.0" text="Tipo" />
             <TableColumn fx:id="colDescrizione" prefWidth="300.0" text="Descrizione" />

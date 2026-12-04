@@ -17,8 +17,8 @@
             <TableColumn fx:id="colOem" prefWidth="130.0" text="Codice OEM" />
             <TableColumn fx:id="colDescrizione" prefWidth="250.0" text="Descrizione" />
             <TableColumn fx:id="colCosto" minWidth="140.0" prefWidth="140.0" text="Costo" />
-            <TableColumn fx:id="colComprato" prefWidth="80.0" text="Comprato" />
-            <TableColumn fx:id="colLink" prefWidth="60.0" text="Link" />
+            <TableColumn fx:id="colComprato" prefWidth="115.0" text="Comprato" />
+            <TableColumn fx:id="colLink" prefWidth="80.0" text="Link" />
         </columns>
     </TableView>
     <VBox fx:id="boxLink" spacing="4.0" />

@@ -45,7 +45,7 @@
 .etichetta-campo { -fx-text-fill: #8B949E; -fx-font-weight: bold; }
 .valore-campo { -fx-text-fill: #E6EDF3; }
 .errore { -fx-text-fill: #F85149; }
-.table-cell.cella-imminente { -fx-alignment: CENTER; -fx-padding: 0; }
+.table-cell.cella-imminente, .table-cell.cella-foto { -fx-alignment: CENTER; -fx-padding: 0; }
 .triangolo, .numero-triangolo { -fx-text-overrun: clip; }
 .triangolo { -fx-text-fill: #F85149; -fx-font-size: 22px; }
 .numero-triangolo { -fx-text-fill: white; -fx-font-size: 9px; -fx-font-weight: bold; -fx-translate-y: 2px; }
@@ -167,7 +167,7 @@
     -fx-border-color: transparent transparent #30363D transparent;
     -fx-size: 42px;
 }
-.table-view .column-header .label { -fx-text-fill: #8B949E; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; }
+.table-view .column-header .label { -fx-text-fill: #8B949E; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 16; }
 .table-view .column-resize-line { -fx-background-color: #2F81F7; }
 .table-view .column-drag-header { -fx-background-color: #21262D; }
 .table-view .placeholder .label { -fx-text-fill: #8B949E; }
@@ -176,7 +176,7 @@
 .table-row-cell:empty { -fx-background-color: transparent; }
 .table-row-cell:filled:hover { -fx-background-color: rgba(177, 186, 196, 0.12); }
 .table-row-cell:filled:selected, .table-row-cell:filled:selected:hover { -fx-background-color: rgba(47, 129, 247, 0.28); }
-.table-cell { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: #E6EDF3; -fx-padding: 0 12; -fx-alignment: CENTER_LEFT; }
+.table-cell { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: #E6EDF3; -fx-padding: 0 16; -fx-alignment: CENTER_LEFT; }
 .table-row-cell:filled:selected .table-cell { -fx-text-fill: white; }
 
 /* ---------- Scrollbar ---------- */

@@ -7,6 +7,7 @@ import it.ha137ck.gestoreauto.entity.Ricambio;
 import it.ha137ck.gestoreauto.util.Finestre;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
+import javafx.beans.binding.Bindings;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -43,7 +44,9 @@ public class SchedaRicambiController extends SchedaBase<Ricambio> {
         Finestre.colonnaCosto(colCosto);
         colComprato.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isComprato() ? "Sì" : "No"));
         colLink.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().getLinkAcquisto().size())));
-        // Sotto la tabella: un Hyperlink cliccabile per ogni link del ricambio selezionato
+        // Sotto la tabella: un Hyperlink cliccabile per ogni link del ricambio selezionato.
+        // Vuoto non occupa spazio, altrimenti la VBox gli riserva comunque lo "spacing" e la tabella è più bassa delle altre
+        boxLink.managedProperty().bind(Bindings.isNotEmpty(boxLink.getChildren()));
         tabella.getSelectionModel().selectedItemProperty().addListener((o, vecchio, nuovo) -> mostraLink(nuovo));
     }
 

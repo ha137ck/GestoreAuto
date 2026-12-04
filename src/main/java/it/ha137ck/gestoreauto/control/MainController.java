@@ -60,7 +60,7 @@ public class MainController {
         colFoto.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue()));
         colFoto.setCellFactory(c -> new TableCell<>() {
             private final ImageView vista = new ImageView();
-            { vista.setFitWidth(LATO_FOTO); vista.setFitHeight(LATO_FOTO); vista.setPreserveRatio(true); }
+            { vista.setFitWidth(LATO_FOTO); vista.setFitHeight(LATO_FOTO); vista.setPreserveRatio(true); getStyleClass().add("cella-foto"); }
             @Override protected void updateItem(Veicolo v, boolean vuota) {
                 super.updateItem(v, vuota);
                 Image immagine = vuota || v == null ? null : foto.get(v.getTarga());

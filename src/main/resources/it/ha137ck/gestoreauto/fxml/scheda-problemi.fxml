@@ -13,11 +13,11 @@
     </padding>
     <TableView fx:id="tabella" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colData" prefWidth="100.0" text="Data" />
+            <TableColumn fx:id="colData" prefWidth="125.0" text="Data" />
             <TableColumn fx:id="colTipo" prefWidth="150.0" text="Tipo" />
-            <TableColumn fx:id="colUrgenza" prefWidth="80.0" text="Urgenza" />
+            <TableColumn fx:id="colUrgenza" prefWidth="105.0" text="Urgenza" />
             <TableColumn fx:id="colStato" prefWidth="90.0" text="Stato" />
-            <TableColumn fx:id="colCodice" prefWidth="100.0" text="Codice errore" />
+            <TableColumn fx:id="colCodice" prefWidth="145.0" text="Codice errore" />
             <TableColumn fx:id="colDescrizione" prefWidth="300.0" text="Descrizione" />
         </columns>
     </TableView>

@@ -28,14 +28,17 @@
     </top>
     <center>
         <ScrollPane fitToWidth="true">
-            <HBox spacing="20.0">
+            <!-- Griglia 2×2: ogni riga è alta quanto la card più alta, così i bordi delle due colonne restano allineati -->
+            <GridPane hgap="20.0" vgap="20.0">
                 <padding>
                     <Insets bottom="24.0" left="32.0" right="32.0" top="20.0" />
                 </padding>
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" />
+                    <ColumnConstraints minWidth="400.0" prefWidth="420.0" />
+                </columnConstraints>
 
-                <!-- Colonna sinistra -->
-                <VBox spacing="20.0" HBox.hgrow="ALWAYS">
-                    <VBox spacing="18.0" styleClass="card, pannello">
+                    <VBox spacing="18.0" styleClass="card, pannello" GridPane.columnIndex="0" GridPane.rowIndex="0">
                         <HBox alignment="CENTER_LEFT" spacing="12.0">
                             <Label styleClass="titolo-pannello" text="Dati tecnici" />
                             <Region HBox.hgrow="ALWAYS" />
@@ -77,7 +80,7 @@
                         </GridPane>
                     </VBox>
 
-                    <VBox spacing="14.0" styleClass="card, pannello">
+                    <VBox spacing="14.0" styleClass="card, pannello" GridPane.columnIndex="0" GridPane.rowIndex="1">
                         <Label styleClass="titolo-pannello" text="Riepilogo" />
                         <HBox spacing="14.0">
                             <VBox maxWidth="Infinity" prefWidth="100.0" spacing="6.0" styleClass="mini-box" HBox.hgrow="ALWAYS">
@@ -97,15 +100,12 @@
                             </VBox>
                         </HBox>
                     </VBox>
-                </VBox>
 
-                <!-- Colonna destra -->
-                <VBox minWidth="400.0" prefWidth="420.0" spacing="20.0">
-                    <StackPane fx:id="riquadroFoto" minHeight="315.0" onMouseClicked="#scegliFoto" prefHeight="315.0" styleClass="riquadro-foto">
+                    <StackPane fx:id="riquadroFoto" minHeight="315.0" onMouseClicked="#scegliFoto" prefHeight="315.0" styleClass="riquadro-foto" GridPane.columnIndex="1" GridPane.rowIndex="0">
                         <ImageView fx:id="vistaFoto" fitHeight="305.0" fitWidth="410.0" preserveRatio="true" />
                         <Label fx:id="testoFoto" text="Premi per aggiungere una foto" textAlignment="CENTER" wrapText="true" />
                     </StackPane>
-                    <VBox spacing="10.0" styleClass="card, pannello" VBox.vgrow="ALWAYS">
+                    <VBox spacing="10.0" styleClass="card, pannello" GridPane.columnIndex="1" GridPane.rowIndex="1">
                         <HBox alignment="CENTER_LEFT" spacing="12.0">
                             <Label styleClass="titolo-pannello" text="Note e promemoria" />
                             <Region HBox.hgrow="ALWAYS" />
@@ -113,8 +113,7 @@
                         </HBox>
                         <TextArea fx:id="note" prefRowCount="6" promptText="Scrivi qui note e promemoria per questo veicolo…" wrapText="true" VBox.vgrow="ALWAYS" />
                     </VBox>
-                </VBox>
-            </HBox>
+            </GridPane>
         </ScrollPane>
     </center>
 </BorderPane>
