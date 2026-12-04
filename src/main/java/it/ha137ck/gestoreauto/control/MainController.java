@@ -24,7 +24,6 @@ import javafx.scene.layout.StackPane;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -122,20 +121,18 @@ public class MainController {
         LocalDate limiteImminente = oggi.plusDays(GIORNI_IMMINENTE);
         scadenzeImminenti = scadenze.stream().filter(m -> !m.getDataPrevista().isAfter(limiteImminente))
                 .collect(Collectors.groupingBy(ManutenzioneFutura::getTargaVeicolo, Collectors.counting()));
-        mostraScadenze(scadenze, oggi);
+        mostraScadenze(scadenze);
 
         tabellaVeicoli.setItems(FXCollections.observableArrayList(listaAuto));
     }
 
     // Riquadro con le manutenzioni scadute o in scadenza entro GIORNI_PREAVVISO giorni; nascosto se non ce ne sono
-    private void mostraScadenze(List<ManutenzioneFutura> scadenze, LocalDate oggi) {
+    private void mostraScadenze(List<ManutenzioneFutura> scadenze) {
         StringBuilder testo = new StringBuilder("Scadenze da controllare:");
         for (ManutenzioneFutura m : scadenze) {
-            long giorni = ChronoUnit.DAYS.between(oggi, m.getDataPrevista());
-            String quando = giorni < 0 ? "scaduta da " + (-giorni) + " gg"
-                    : giorni == 0 ? "scade oggi" : "scade tra " + giorni + " gg";
             testo.append("\n• ").append(m.getTargaVeicolo()).append(" – ").append(m.getTipoManutenzione())
-                    .append(" (").append(m.getDataPrevista().format(Finestre.DATA)).append(", ").append(quando).append(")");
+                    .append(" (").append(m.getDataPrevista().format(Finestre.DATA)).append(", ")
+                    .append(Finestre.quando(m.getDataPrevista())).append(")");
         }
         avvisoScadenze.setText(testo.toString());
         avvisoScadenze.setVisible(!scadenze.isEmpty());

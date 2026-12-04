@@ -35,17 +35,22 @@ public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
     }
 
     @Override
+    public List<ManutenzioneFutura> getTutteManutenzioni() throws SQLException {
+        return leggi("SELECT * FROM ManutenzioniFuture ORDER BY data_prevista");
+    }
+
+    @Override
     public List<ManutenzioneFutura> getScadenzeEntro(LocalDate limite) throws SQLException {
         // le date sono ISO-8601, quindi il confronto tra stringhe equivale a quello tra date
         return leggi("SELECT * FROM ManutenzioniFuture WHERE completata = 0 AND data_prevista IS NOT NULL AND data_prevista <> '' AND data_prevista <= ? ORDER BY data_prevista",
                 limite.toString());
     }
 
-    // Query con un solo parametro di tipo testo
-    private List<ManutenzioneFutura> leggi(String sql, String parametro) throws SQLException {
+    // Query con zero o più parametri di tipo testo
+    private List<ManutenzioneFutura> leggi(String sql, String... parametri) throws SQLException {
         List<ManutenzioneFutura> lista = new ArrayList<>();
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, parametro);
+            for (int i = 0; i < parametri.length; i++) pstmt.setString(i + 1, parametri[i]);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     lista.add(new ManutenzioneFutura(rs.getInt("id_manutenzione"), rs.getString("targa_veicolo"),

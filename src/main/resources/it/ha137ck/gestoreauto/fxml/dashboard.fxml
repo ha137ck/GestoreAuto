@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="680.0" prefWidth="960.0" spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.ha137ck.gestoreauto.control.DashboardController">
+    <padding>
+        <Insets bottom="24.0" left="32.0" right="32.0" top="20.0" />
+    </padding>
+
+    <!-- Barra superiore: ricerca a sinistra, notifiche e aggiorna a destra -->
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <HBox alignment="CENTER_LEFT" prefWidth="380.0" spacing="8.0" styleClass="campo-ricerca">
+            <Region styleClass="ico-menu, ico-cerca" />
+            <TextField fx:id="ricerca" promptText="Cerca veicoli e interventi…" styleClass="testo-ricerca" HBox.hgrow="ALWAYS" />
+        </HBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <StackPane>
+            <Button onAction="#apriScadenze" styleClass="pulsante-icona">
+                <graphic><Region styleClass="ico-menu, ico-campanella" /></graphic>
+                <tooltip><Tooltip text="Scadenze entro 15 giorni" /></tooltip>
+            </Button>
+            <Label fx:id="badge" mouseTransparent="true" styleClass="badge" StackPane.alignment="TOP_RIGHT" />
+        </StackPane>
+        <Button onAction="#aggiorna" styleClass="pulsante-icona">
+            <graphic><Region styleClass="ico-menu, ico-aggiorna" /></graphic>
+            <tooltip><Tooltip text="Aggiorna i dati" /></tooltip>
+        </Button>
+    </HBox>
+
+    <!-- Intestazione -->
+    <HBox alignment="CENTER_LEFT" spacing="16.0">
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label styleClass="titolo" text="Dashboard" />
+            <Label styleClass="sottotitolo" text="Panoramica dei tuoi veicoli, delle spese e delle scadenze" />
+        </VBox>
+        <Button onAction="#nuovoVeicolo" styleClass="primario" text="+ Nuovo Veicolo" />
+    </HBox>
+
+    <!-- Card KPI -->
+    <HBox spacing="16.0">
+        <VBox maxWidth="Infinity" prefWidth="100.0" spacing="10.0" styleClass="card, kpi, kpi-blu" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <StackPane styleClass="kpi-icona"><Region styleClass="ico-menu, ico-veicoli" /></StackPane>
+                <Label styleClass="kpi-etichetta" text="Veicoli attivi" />
+            </HBox>
+            <Label fx:id="numVeicoli" styleClass="kpi-numero" />
+            <ProgressBar fx:id="barraVeicoli" maxWidth="Infinity" />
+            <Label fx:id="notaVeicoli" styleClass="kpi-nota" />
+        </VBox>
+        <VBox maxWidth="Infinity" prefWidth="100.0" spacing="10.0" styleClass="card, kpi, kpi-verde" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <StackPane styleClass="kpi-icona"><Region styleClass="ico-menu, ico-interventi" /></StackPane>
+                <Label styleClass="kpi-etichetta" text="Interventi e manutenzioni" />
+            </HBox>
+            <Label fx:id="numAttivita" styleClass="kpi-numero" />
+            <ProgressBar fx:id="barraAttivita" maxWidth="Infinity" />
+            <Label fx:id="notaAttivita" styleClass="kpi-nota" />
+        </VBox>
+        <VBox maxWidth="Infinity" prefWidth="100.0" spacing="10.0" styleClass="card, kpi, kpi-giallo" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <StackPane styleClass="kpi-icona"><Region styleClass="ico-menu, ico-euro" /></StackPane>
+                <Label styleClass="kpi-etichetta" text="Spesa totale interventi" />
+            </HBox>
+            <Label fx:id="numSpesa" styleClass="kpi-numero" />
+            <ProgressBar fx:id="barraSpesa" maxWidth="Infinity" />
+            <Label fx:id="notaSpesa" styleClass="kpi-nota" />
+        </VBox>
+    </HBox>
+
+    <!-- Attività recenti (larga) e veicoli (stretta) -->
+    <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+        <VBox maxWidth="Infinity" prefWidth="600.0" spacing="12.0" styleClass="card, pannello" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label styleClass="titolo-pannello" text="Interventi recenti" />
+                <Region HBox.hgrow="ALWAYS" />
+                <ComboBox fx:id="periodo" />
+            </HBox>
+            <ListView fx:id="listaInterventi" styleClass="lista-pannello" VBox.vgrow="ALWAYS">
+                <placeholder><Label styleClass="kpi-nota" text="Nessun intervento nel periodo" /></placeholder>
+            </ListView>
+        </VBox>
+        <VBox minWidth="280.0" prefWidth="320.0" spacing="12.0" styleClass="card, pannello">
+            <HBox alignment="CENTER_LEFT" minHeight="38.0">
+                <Label styleClass="titolo-pannello" text="I miei veicoli" />
+            </HBox>
+            <ListView fx:id="listaVeicoli" styleClass="lista-pannello" VBox.vgrow="ALWAYS">
+                <placeholder><Label styleClass="kpi-nota" text="Nessun veicolo" /></placeholder>
+            </ListView>
+        </VBox>
+    </HBox>
+</VBox>

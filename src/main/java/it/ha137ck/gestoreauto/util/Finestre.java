@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 import java.util.function.Consumer;
 
@@ -71,7 +72,7 @@ public class Finestre {
         return icona;
     }
 
-    private static FXMLLoader carica(String fxml) {
+    public static FXMLLoader carica(String fxml) {
         return new FXMLLoader(Finestre.class.getResource("/it/ha137ck/gestoreauto/fxml/" + fxml));
     }
 
@@ -114,8 +115,14 @@ public class Finestre {
         return valore;
     }
 
-    private static final NumberFormat EURO = NumberFormat.getCurrencyInstance(Locale.ITALY);
+    public static final NumberFormat EURO = NumberFormat.getCurrencyInstance(Locale.ITALY);
     public static final DateTimeFormatter DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    // "scaduta da 3 gg", "scade oggi", "scade tra 5 gg"
+    public static String quando(LocalDate data) {
+        long giorni = ChronoUnit.DAYS.between(LocalDate.now(), data);
+        return giorni < 0 ? "scaduta da " + (-giorni) + " gg" : giorni == 0 ? "scade oggi" : "scade tra " + giorni + " gg";
+    }
 
     // Mostra i valori della colonna come "120,00 €"
     public static <S> void colonnaCosto(TableColumn<S, Object> colonna) {

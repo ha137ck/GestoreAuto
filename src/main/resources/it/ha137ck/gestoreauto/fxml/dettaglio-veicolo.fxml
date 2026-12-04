@@ -19,7 +19,7 @@
             <padding>
                 <Insets bottom="8.0" left="24.0" right="24.0" top="24.0" />
             </padding>
-            <Button onAction="#tornaAlGarage" text="← Torna al Garage" />
+            <Button onAction="#tornaAlGarage" text="← Torna ai Veicoli" />
             <Label fx:id="etichettaVeicolo" styleClass="titolo-sezione" />
         </VBox>
     </top>

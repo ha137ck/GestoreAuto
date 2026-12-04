@@ -143,6 +143,18 @@ class FigliDAOTest extends BaseDbTest {
     }
 
     @Test
+    void tuttiInterventiETutteManutenzioniDiTuttiIVeicoli() throws Exception {
+        veicoli.inserisciVeicolo(new Veicolo("ZZ999ZZ", "Fiat Punto", 2010, null, 0, null, null));
+        interventi.inserisciIntervento(new Intervento(0, TARGA, LocalDate.of(2024, 1, 1), 0, "Vecchio", null, 10));
+        interventi.inserisciIntervento(new Intervento(0, "ZZ999ZZ", LocalDate.of(2025, 1, 1), 0, "Recente", null, 20));
+        manutenzioni.inserisciManutenzione(new ManutenzioneFutura(0, TARGA, "Fatta", null, 0, LocalDate.of(2024, 1, 1), true));
+        manutenzioni.inserisciManutenzione(new ManutenzioneFutura(0, "ZZ999ZZ", "Da fare", null, 0, LocalDate.of(2027, 1, 1), false));
+
+        assertEquals(List.of("Recente", "Vecchio"), interventi.getTuttiInterventi().stream().map(Intervento::getTipoIntervento).toList());
+        assertEquals(List.of("Fatta", "Da fare"), manutenzioni.getTutteManutenzioni().stream().map(ManutenzioneFutura::getTipoManutenzione).toList());
+    }
+
+    @Test
     void eliminaVeicoloEliminaAncheIFigli() throws Exception {
         interventi.inserisciIntervento(new Intervento(0, TARGA, LocalDate.now(), 0, "Tagliando", null, 0));
         manutenzioni.inserisciManutenzione(new ManutenzioneFutura(0, TARGA, "Revisione", null, 0, LocalDate.now(), false));

@@ -30,10 +30,19 @@ public class InterventoDAOImpl implements InterventoDAO {
 
     @Override
     public List<Intervento> getInterventiPerTarga(String targa) throws SQLException {
+        return leggi("SELECT * FROM Interventi WHERE targa_veicolo = ? ORDER BY data_intervento DESC", targa);
+    }
+
+    @Override
+    public List<Intervento> getTuttiInterventi() throws SQLException {
+        return leggi("SELECT * FROM Interventi ORDER BY data_intervento DESC");
+    }
+
+    // Query con zero o più parametri di tipo testo
+    private List<Intervento> leggi(String sql, String... parametri) throws SQLException {
         List<Intervento> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Interventi WHERE targa_veicolo = ? ORDER BY data_intervento DESC";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, targa);
+            for (int i = 0; i < parametri.length; i++) pstmt.setString(i + 1, parametri[i]);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     lista.add(new Intervento(rs.getInt("id_intervento"), rs.getString("targa_veicolo"),

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Menu laterale fisso: userData = pagina da aprire (vedi BarraLateraleController.vai) -->
+<VBox prefWidth="210.0" spacing="4.0" styleClass="barra-laterale" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.ha137ck.gestoreauto.control.BarraLateraleController">
+    <padding>
+        <Insets bottom="16.0" left="12.0" right="12.0" top="20.0" />
+    </padding>
+    <fx:define>
+        <ToggleGroup fx:id="menu" />
+    </fx:define>
+    <Label styleClass="titolo-menu" text="MENU" />
+    <ToggleButton maxWidth="Infinity" onAction="#vai" selected="true" styleClass="voce-menu" text="Dashboard" toggleGroup="$menu" userData="dashboard">
+        <graphic><Region styleClass="ico-menu, ico-dashboard" /></graphic>
+    </ToggleButton>
+    <ToggleButton maxWidth="Infinity" onAction="#vai" styleClass="voce-menu" text="Veicoli" toggleGroup="$menu" userData="main-view">
+        <graphic><Region styleClass="ico-menu, ico-veicoli" /></graphic>
+    </ToggleButton>
+    <ToggleButton maxWidth="Infinity" onAction="#vai" styleClass="voce-menu" text="Interventi" toggleGroup="$menu" userData="interventi">
+        <graphic><Region styleClass="ico-menu, ico-interventi" /></graphic>
+    </ToggleButton>
+    <ToggleButton maxWidth="Infinity" onAction="#vai" styleClass="voce-menu" text="Manutenzioni" toggleGroup="$menu" userData="manutenzioni">
+        <graphic><Region styleClass="ico-menu, ico-manutenzioni" /></graphic>
+    </ToggleButton>
+    <ToggleButton maxWidth="Infinity" onAction="#vai" styleClass="voce-menu" text="Problemi" toggleGroup="$menu" userData="problemi">
+        <graphic><Region styleClass="ico-menu, ico-problemi" /></graphic>
+    </ToggleButton>
+    <ToggleButton maxWidth="Infinity" onAction="#vai" styleClass="voce-menu" text="Ricambi" toggleGroup="$menu" userData="ricambi">
+        <graphic><Region styleClass="ico-menu, ico-ricambi" /></graphic>
+    </ToggleButton>
+    <ToggleButton id="voceScadenze" maxWidth="Infinity" onAction="#vai" styleClass="voce-menu" text="Scadenze" toggleGroup="$menu" userData="scadenze">
+        <graphic><Region styleClass="ico-menu, ico-scadenze" /></graphic>
+    </ToggleButton>
+    <Region VBox.vgrow="ALWAYS" />
+    <Button maxWidth="Infinity" onAction="#esci" styleClass="voce-menu" text="Esci">
+        <graphic><Region styleClass="ico-menu, ico-esci" /></graphic>
+    </Button>
+</VBox>

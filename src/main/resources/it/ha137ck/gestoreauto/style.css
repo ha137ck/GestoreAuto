@@ -215,3 +215,61 @@
 .dialog-pane > .header-panel { -fx-background-color: #161B22; }
 .dialog-pane > .button-bar > .container { -fx-background-color: #161B22; -fx-padding: 8 16 16 16; }
 .dialog-pane > .button-bar > .container > .button { -fx-min-width: 90px; }
+
+/* ---------- Menu laterale ---------- */
+.barra-laterale { -fx-background-color: #161B22; -fx-border-color: transparent #30363D transparent transparent; }
+.titolo-menu { -fx-text-fill: #6E7681; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 0 12 8 12; }
+.voce-menu, .voce-menu:focused {
+    -fx-background-color: transparent; -fx-border-color: transparent; -fx-background-radius: 8; -fx-border-radius: 8;
+    -fx-text-fill: #8B949E; -fx-font-weight: normal; -fx-alignment: CENTER_LEFT; -fx-graphic-text-gap: 12; -fx-padding: 10 12;
+}
+.voce-menu:hover { -fx-background-color: #21262D; -fx-text-fill: #E6EDF3; }
+.voce-menu:selected { -fx-background-color: rgba(47, 129, 247, 0.15); -fx-text-fill: #E6EDF3; -fx-font-weight: bold; }
+.voce-menu:selected .ico-menu { -fx-background-color: #2F81F7; }
+
+/* Icone disegnate con -fx-shape (tracciati SVG 24×24) */
+.ico-menu { -fx-background-color: #8B949E; -fx-min-width: 18px; -fx-pref-width: 18px; -fx-max-width: 18px; -fx-min-height: 18px; -fx-pref-height: 18px; -fx-max-height: 18px; }
+.voce-menu:hover .ico-menu, .pulsante-icona:hover .ico-menu { -fx-background-color: #E6EDF3; }
+.ico-dashboard { -fx-shape: "M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"; }
+.ico-veicoli { -fx-shape: "M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"; }
+.ico-interventi { -fx-shape: "M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"; }
+.ico-manutenzioni { -fx-shape: "M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"; }
+.ico-problemi { -fx-shape: "M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"; }
+.ico-ricambi { -fx-shape: "M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"; }
+.ico-scadenze { -fx-shape: "M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"; }
+.ico-esci { -fx-shape: "M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"; }
+.ico-cerca { -fx-shape: "M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"; }
+.ico-campanella { -fx-shape: "M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"; }
+.ico-aggiorna { -fx-shape: "M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"; }
+.ico-euro { -fx-shape: "M15 18.5c-2.51 0-4.68-1.42-5.76-3.5H15l1-2H8.58c-.05-.33-.08-.66-.08-1s.03-.67.08-1H15l1-2H9.24C10.32 6.92 12.5 5.5 15 5.5c1.61 0 3.09.59 4.23 1.57L21 5.3C19.41 3.87 17.3 3 15 3c-3.92 0-7.24 2.51-8.48 6H3l-1 2h4.06c-.04.33-.06.66-.06 1s.02.67.06 1H3l-1 2h4.52c1.24 3.49 4.56 6 8.48 6 2.31 0 4.41-.87 6-2.3l-1.78-1.77c-1.13.98-2.6 1.57-4.22 1.57z"; }
+
+/* ---------- Dashboard ---------- */
+.campo-ricerca { -fx-background-color: #161B22; -fx-background-radius: 8; -fx-border-color: #30363D; -fx-border-radius: 8; -fx-padding: 0 4 0 12; }
+.campo-ricerca .text-field.testo-ricerca { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 8 4; }
+.button.pulsante-icona { -fx-background-color: #161B22; -fx-padding: 10; }
+.button.pulsante-icona:hover { -fx-background-color: #21262D; }
+.badge { -fx-background-color: #DA3633; -fx-background-radius: 9; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 1 5; -fx-translate-x: 5px; -fx-translate-y: -5px; }
+
+.kpi { -fx-padding: 18 20; }
+.kpi-icona { -fx-background-radius: 10; -fx-min-width: 40px; -fx-min-height: 40px; -fx-max-width: 40px; -fx-max-height: 40px; }
+.kpi-icona .ico-menu { -fx-min-width: 20px; -fx-pref-width: 20px; -fx-max-width: 20px; -fx-min-height: 20px; -fx-pref-height: 20px; -fx-max-height: 20px; }
+.kpi-etichetta { -fx-text-fill: #8B949E; -fx-font-weight: bold; }
+.kpi-numero { -fx-font-size: 30px; -fx-font-weight: bold; }
+.kpi-nota, .testo-secondario { -fx-text-fill: #8B949E; -fx-font-size: 12px; }
+.testo-forte { -fx-font-weight: bold; }
+.progress-bar { -fx-min-height: 8px; -fx-pref-height: 8px; }
+.progress-bar > .track { -fx-background-color: #21262D; -fx-background-insets: 0; -fx-background-radius: 4; }
+.progress-bar > .bar { -fx-background-insets: 0; -fx-background-radius: 4; -fx-padding: 4px; }
+.kpi-blu .kpi-icona { -fx-background-color: rgba(47, 129, 247, 0.15); }
+.kpi-blu .ico-menu, .kpi-blu .progress-bar > .bar { -fx-background-color: #2F81F7; }
+.kpi-verde .kpi-icona { -fx-background-color: rgba(46, 160, 67, 0.15); }
+.kpi-verde .ico-menu, .kpi-verde .progress-bar > .bar { -fx-background-color: #2EA043; }
+.kpi-giallo .kpi-icona { -fx-background-color: rgba(210, 153, 34, 0.15); }
+.kpi-giallo .ico-menu, .kpi-giallo .progress-bar > .bar { -fx-background-color: #D29922; }
+
+.pannello { -fx-padding: 16 18; }
+.titolo-pannello { -fx-font-size: 16px; -fx-font-weight: bold; }
+.list-view.lista-pannello { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.lista-pannello .list-cell { -fx-padding: 10 12; }
+.lista-pannello .list-cell:filled:selected .label { -fx-text-fill: white; }
+.avviso-veicolo { -fx-text-fill: #F85149; -fx-font-weight: bold; }

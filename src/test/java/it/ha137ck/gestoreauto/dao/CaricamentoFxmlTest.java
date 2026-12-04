@@ -22,8 +22,8 @@ class CaricamentoFxmlTest extends BaseDbTest {
         avvio.await();
         CompletableFuture<String> esito = new CompletableFuture<>();
         Platform.runLater(() -> {
-            for (String f : List.of("barra-titolo", "main-view","dettaglio-veicolo", "form-veicolo", "form-intervento",
-                    "form-manutenzione", "form-problema", "form-ricambio")) {
+            for (String f : List.of("barra-titolo", "barra-laterale", "dashboard", "scadenze", "pagina-scheda", "main-view",
+                    "dettaglio-veicolo", "form-veicolo", "form-intervento", "form-manutenzione", "form-problema", "form-ricambio")) {
                 try {
                     new FXMLLoader(Finestre.class.getResource("/it/ha137ck/gestoreauto/fxml/" + f + ".fxml")).load();
                 } catch (Exception e) {
