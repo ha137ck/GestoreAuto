@@ -5,7 +5,7 @@ import it.ha137ck.gestoreauto.entity.*;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
-import java.util.List;
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -22,7 +22,7 @@ class ValoriGrandiEFlagTest extends BaseDbTest {
         new ManutenzioneFuturaDAOImpl().inserisciManutenzione(new ManutenzioneFutura(0, "AB123CD", "Revisione", "", 1.0, LocalDate.now(), true));
         assertTrue(new ManutenzioneFuturaDAOImpl().getManutenzioniPerTarga("AB123CD").get(0).isCompletata());
 
-        new RicambioDAOImpl().inserisciRicambio(new Ricambio(0, "AB123CD", "Filtro", "", "", 1.0, new java.util.ArrayList<>(List.of()), true));
+        new RicambioDAOImpl().inserisciRicambio(new Ricambio(0, "AB123CD", "Filtro", "", "", 1.0, new ArrayList<>(), true));
         assertTrue(new RicambioDAOImpl().getRicambiPerTarga("AB123CD").get(0).isComprato());
     }
 }

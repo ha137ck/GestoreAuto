@@ -1,12 +1,17 @@
 package it.ha137ck.gestoreauto.dao.impl;
 
 import it.ha137ck.gestoreauto.dao.RicambioDAO;
-import it.ha137ck.gestoreauto.util.DatabaseManager;
 import it.ha137ck.gestoreauto.entity.Ricambio;
-import java.sql.*;
+import it.ha137ck.gestoreauto.util.DatabaseManager;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class RicambioDAOImpl implements RicambioDAO {
 
@@ -19,8 +24,7 @@ public class RicambioDAOImpl implements RicambioDAO {
             pstmt.setString(3, r.getCodiceOEM());
             pstmt.setString(4, r.getDescrizione());
             pstmt.setDouble(5, r.getCosto());
-            // Virgola come separatore: quelle dentro un URL diventano %2C
-            pstmt.setString(6, r.getLinkAcquisto() != null ? r.getLinkAcquisto().stream().map(l -> l.replace(",", "%2C")).collect(java.util.stream.Collectors.joining(",")) : "");
+            pstmt.setString(6, codificaLink(r.getLinkAcquisto()));
             pstmt.setInt(7, r.isComprato() ? 1 : 0);
             pstmt.executeUpdate();
         }
@@ -32,13 +36,12 @@ public class RicambioDAOImpl implements RicambioDAO {
         String sql = "SELECT * FROM Ricambi WHERE targa_veicolo = ? ORDER BY nome_ricambio";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, targa);
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) {
-                String linksStr = rs.getString("link_acquisto");
-                // Ricostruiamo la lista di stringhe
-                List<String> links = (linksStr != null && !linksStr.isEmpty()) ? Arrays.stream(linksStr.split(",")).map(l -> l.replace("%2C", ",")).collect(java.util.stream.Collectors.toCollection(ArrayList::new)) : new ArrayList<>();
-                lista.add(new Ricambio(rs.getInt("id_ricambio"), rs.getString("targa_veicolo"), rs.getString("nome_ricambio"),
-                        rs.getString("codice_oem"), rs.getString("descrizione"), rs.getDouble("costo"), links, rs.getInt("comprato") == 1));
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(new Ricambio(rs.getInt("id_ricambio"), rs.getString("targa_veicolo"), rs.getString("nome_ricambio"),
+                            rs.getString("codice_oem"), rs.getString("descrizione"), rs.getDouble("costo"),
+                            decodificaLink(rs.getString("link_acquisto")), rs.getInt("comprato") == 1));
+                }
             }
         }
         return lista;
@@ -52,7 +55,7 @@ public class RicambioDAOImpl implements RicambioDAO {
             pstmt.setString(2, r.getCodiceOEM());
             pstmt.setString(3, r.getDescrizione());
             pstmt.setDouble(4, r.getCosto());
-            pstmt.setString(5, r.getLinkAcquisto() != null ? r.getLinkAcquisto().stream().map(l -> l.replace(",", "%2C")).collect(java.util.stream.Collectors.joining(",")) : "");
+            pstmt.setString(5, codificaLink(r.getLinkAcquisto()));
             pstmt.setInt(6, r.isComprato() ? 1 : 0);
             pstmt.setInt(7, r.getIdRicambio());
             pstmt.executeUpdate();
@@ -61,10 +64,21 @@ public class RicambioDAOImpl implements RicambioDAO {
 
     @Override
     public void eliminaRicambio(int id) throws SQLException {
-        String sql = "DELETE FROM Ricambi WHERE id_ricambio = ?";
-        try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.connect();
+             PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ricambi WHERE id_ricambio = ?")) {
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
         }
+    }
+
+    // Virgola come separatore: quelle dentro un URL diventano %2C
+    private static String codificaLink(List<String> link) {
+        return link == null ? "" : link.stream().map(l -> l.replace(",", "%2C")).collect(Collectors.joining(","));
+    }
+
+    // Lista modificabile (la scheda e il form possono cambiarla)
+    private static List<String> decodificaLink(String testo) {
+        if (testo == null || testo.isEmpty()) return new ArrayList<>();
+        return Arrays.stream(testo.split(",")).map(l -> l.replace("%2C", ",")).collect(Collectors.toCollection(ArrayList::new));
     }
 }

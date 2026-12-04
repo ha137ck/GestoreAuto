@@ -4,8 +4,8 @@ import it.ha137ck.gestoreauto.dao.VeicoloDAO;
 import it.ha137ck.gestoreauto.dao.impl.VeicoloDAOImpl;
 import it.ha137ck.gestoreauto.entity.Veicolo;
 import it.ha137ck.gestoreauto.util.Finestre;
-import javafx.fxml.FXML;
 import it.ha137ck.gestoreauto.util.FotoVeicoli;
+import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -64,7 +64,7 @@ public class DettaglioVeicoloController {
     }
 
     private void mostraFoto() {
-        Image foto = FotoVeicoli.carica(veicolo.getTarga(), 472);
+        Image foto = FotoVeicoli.carica(veicolo.getTarga(), 472); // 2 × 236, lato del riquadro: nitida anche su schermi HiDPI
         vistaFoto.setImage(foto);
         testoFoto.setVisible(foto == null);
     }

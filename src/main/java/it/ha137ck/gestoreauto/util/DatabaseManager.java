@@ -8,6 +8,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
 
 public class DatabaseManager {
 
@@ -32,8 +33,14 @@ public class DatabaseManager {
         return DriverManager.getConnection(URL);
     }
 
-    // Metodo che crea le tabelle se non esistono già
-    public static void inizializzaDatabase() {
+    // Le date sono TEXT ISO-8601; NULL o stringa vuota = nessuna data
+    public static LocalDate leggiData(ResultSet rs, String colonna) throws SQLException {
+        String testo = rs.getString(colonna);
+        return testo == null || testo.isEmpty() ? null : LocalDate.parse(testo);
+    }
+
+    // Crea le tabelle se non esistono già
+    public static void inizializzaDatabase() throws SQLException {
 
         // 1. Tabella Veicolo (La Targa è la Primary Key)
         String tabellaVeicoli = "CREATE TABLE IF NOT EXISTS Veicoli ("
@@ -98,9 +105,6 @@ public class DatabaseManager {
 
         try (Connection conn = connect();
              Statement stmt = conn.createStatement()) {
-
-
-            // Creazione effettiva delle tabelle
             stmt.execute(tabellaVeicoli);
             stmt.execute(tabellaInterventi);
             stmt.execute(tabellaManutenzioniFuture);
@@ -113,11 +117,6 @@ public class DatabaseManager {
                 while (rs.next()) haCodiceErrore |= "codice_errore".equals(rs.getString("name"));
             }
             if (!haCodiceErrore) stmt.execute("ALTER TABLE Problemi ADD COLUMN codice_errore TEXT");
-
-            System.out.println("Database inizializzato con successo! Tabelle pronte.");
-
-        } catch (SQLException e) {
-            System.out.println("Errore durante la creazione delle tabelle: " + e.getMessage());
         }
     }
 }

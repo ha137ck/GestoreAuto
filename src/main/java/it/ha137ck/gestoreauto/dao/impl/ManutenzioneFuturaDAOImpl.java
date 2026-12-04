@@ -1,12 +1,17 @@
 package it.ha137ck.gestoreauto.dao.impl;
 
 import it.ha137ck.gestoreauto.dao.ManutenzioneFuturaDAO;
-import it.ha137ck.gestoreauto.util.DatabaseManager;
 import it.ha137ck.gestoreauto.entity.ManutenzioneFutura;
-import java.sql.*;
+import it.ha137ck.gestoreauto.util.DatabaseManager;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
 
@@ -18,7 +23,7 @@ public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
             pstmt.setString(2, m.getTipoManutenzione());
             pstmt.setString(3, m.getDescrizione());
             pstmt.setDouble(4, m.getCostoPrevisto());
-            pstmt.setString(5, m.getDataPrevista() != null ? m.getDataPrevista().toString() : null);
+            pstmt.setString(5, Objects.toString(m.getDataPrevista(), null));
             pstmt.setInt(6, m.isCompletata() ? 1 : 0);
             pstmt.executeUpdate();
         }
@@ -26,34 +31,30 @@ public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
 
     @Override
     public List<ManutenzioneFutura> getManutenzioniPerTarga(String targa) throws SQLException {
-        List<ManutenzioneFutura> lista = new ArrayList<>();
-        String sql = "SELECT * FROM ManutenzioniFuture WHERE targa_veicolo = ? ORDER BY data_prevista";
-        try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, targa);
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) lista.add(daRiga(rs));
-        }
-        return lista;
+        return leggi("SELECT * FROM ManutenzioniFuture WHERE targa_veicolo = ? ORDER BY data_prevista", targa);
     }
 
     @Override
     public List<ManutenzioneFutura> getScadenzeEntro(LocalDate limite) throws SQLException {
-        List<ManutenzioneFutura> lista = new ArrayList<>();
         // le date sono ISO-8601, quindi il confronto tra stringhe equivale a quello tra date
-        String sql = "SELECT * FROM ManutenzioniFuture WHERE completata = 0 AND data_prevista IS NOT NULL AND data_prevista <> '' AND data_prevista <= ? ORDER BY data_prevista";
-        try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, limite.toString());
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) lista.add(daRiga(rs));
-        }
-        return lista;
+        return leggi("SELECT * FROM ManutenzioniFuture WHERE completata = 0 AND data_prevista IS NOT NULL AND data_prevista <> '' AND data_prevista <= ? ORDER BY data_prevista",
+                limite.toString());
     }
 
-    private ManutenzioneFutura daRiga(ResultSet rs) throws SQLException {
-        String dataStr = rs.getString("data_prevista");
-        LocalDate data = (dataStr != null && !dataStr.isEmpty()) ? LocalDate.parse(dataStr) : null;
-        return new ManutenzioneFutura(rs.getInt("id_manutenzione"), rs.getString("targa_veicolo"), rs.getString("tipo_manutenzione"),
-                rs.getString("descrizione"), rs.getDouble("costo_previsto"), data, rs.getInt("completata") == 1);
+    // Query con un solo parametro di tipo testo
+    private List<ManutenzioneFutura> leggi(String sql, String parametro) throws SQLException {
+        List<ManutenzioneFutura> lista = new ArrayList<>();
+        try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, parametro);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(new ManutenzioneFutura(rs.getInt("id_manutenzione"), rs.getString("targa_veicolo"),
+                            rs.getString("tipo_manutenzione"), rs.getString("descrizione"), rs.getDouble("costo_previsto"),
+                            DatabaseManager.leggiData(rs, "data_prevista"), rs.getInt("completata") == 1));
+                }
+            }
+        }
+        return lista;
     }
 
     @Override
@@ -63,7 +64,7 @@ public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
             pstmt.setString(1, m.getTipoManutenzione());
             pstmt.setString(2, m.getDescrizione());
             pstmt.setDouble(3, m.getCostoPrevisto());
-            pstmt.setString(4, m.getDataPrevista() != null ? m.getDataPrevista().toString() : null);
+            pstmt.setString(4, Objects.toString(m.getDataPrevista(), null));
             pstmt.setInt(5, m.isCompletata() ? 1 : 0);
             pstmt.setInt(6, m.getIdManutenzione());
             pstmt.executeUpdate();
@@ -72,8 +73,8 @@ public class ManutenzioneFuturaDAOImpl implements ManutenzioneFuturaDAO {
 
     @Override
     public void eliminaManutenzione(int id) throws SQLException {
-        String sql = "DELETE FROM ManutenzioniFuture WHERE id_manutenzione = ?";
-        try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.connect();
+             PreparedStatement pstmt = conn.prepareStatement("DELETE FROM ManutenzioniFuture WHERE id_manutenzione = ?")) {
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
         }

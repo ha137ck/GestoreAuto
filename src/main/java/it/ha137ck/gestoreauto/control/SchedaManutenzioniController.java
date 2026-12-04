@@ -5,18 +5,16 @@ import it.ha137ck.gestoreauto.dao.impl.ManutenzioneFuturaDAOImpl;
 import it.ha137ck.gestoreauto.entity.ManutenzioneFutura;
 import it.ha137ck.gestoreauto.util.Finestre;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
 
-public class SchedaManutenzioniController {
+public class SchedaManutenzioniController extends SchedaBase<ManutenzioneFutura> {
 
-    @FXML private TableView<ManutenzioneFutura> tabella;
     @FXML private TableColumn<ManutenzioneFutura, Object> colData;
     @FXML private TableColumn<ManutenzioneFutura, Object> colTipo;
     @FXML private TableColumn<ManutenzioneFutura, Object> colDescrizione;
@@ -24,7 +22,10 @@ public class SchedaManutenzioniController {
     @FXML private TableColumn<ManutenzioneFutura, String> colCompletata;
 
     private final ManutenzioneFuturaDAO manutenzioneDAO = new ManutenzioneFuturaDAOImpl();
-    private String targa;
+
+    public SchedaManutenzioniController() {
+        super("manutenzione", "una manutenzione", "la manutenzione selezionata");
+    }
 
     @FXML
     public void initialize() {
@@ -38,57 +39,18 @@ public class SchedaManutenzioniController {
         colCompletata.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isCompletata() ? "Sì" : "No"));
     }
 
-    public void carica(String targa) {
-        this.targa = targa;
-        ricarica();
+    @Override
+    protected List<ManutenzioneFutura> leggi(String targa) throws SQLException {
+        return manutenzioneDAO.getManutenzioniPerTarga(targa);
     }
 
-    private void ricarica() {
-        try {
-            tabella.setItems(FXCollections.observableArrayList(manutenzioneDAO.getManutenzioniPerTarga(targa)));
-        } catch (SQLException e) {
-            Finestre.errore("Errore di lettura dal database: " + e.getMessage());
-        }
+    @Override
+    protected void cancella(ManutenzioneFutura m) throws SQLException {
+        manutenzioneDAO.eliminaManutenzione(m.getIdManutenzione());
     }
 
-    @FXML
-    void aggiungi() {
-        apriForm(null);
-    }
-
-    @FXML
-    void modifica() {
-        ManutenzioneFutura selezionata = tabella.getSelectionModel().getSelectedItem();
-        if (selezionata == null) {
-            Finestre.info("Seleziona una manutenzione.");
-            return;
-        }
-        apriForm(selezionata);
-    }
-
-    @FXML
-    void elimina() {
-        ManutenzioneFutura selezionata = tabella.getSelectionModel().getSelectedItem();
-        if (selezionata == null) {
-            Finestre.info("Seleziona una manutenzione.");
-            return;
-        }
-        if (!Finestre.conferma("Eliminare la manutenzione selezionata?")) return;
-        try {
-            manutenzioneDAO.eliminaManutenzione(selezionata.getIdManutenzione());
-        } catch (SQLException e) {
-            Finestre.errore("Errore del database: " + e.getMessage());
-        }
-        ricarica();
-    }
-
-    private void apriForm(ManutenzioneFutura esistente) {
-        try {
-            FormManutenzioneController form = Finestre.<FormManutenzioneController>apriModale("form-manutenzione.fxml",
-                    esistente == null ? "Aggiungi manutenzione" : "Modifica manutenzione", f -> f.prepara(targa, esistente));
-            if (form.isSalvato()) ricarica();
-        } catch (IOException e) {
-            Finestre.errore("Impossibile aprire il form: " + e.getMessage());
-        }
+    @Override
+    protected boolean apriForm(ManutenzioneFutura esistente, String titolo) throws IOException {
+        return Finestre.<FormManutenzioneController>apriModale("form-manutenzione.fxml", titolo, f -> f.prepara(targa, esistente)).isSalvato();
     }
 }

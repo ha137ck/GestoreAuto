@@ -4,18 +4,16 @@ import it.ha137ck.gestoreauto.dao.InterventoDAO;
 import it.ha137ck.gestoreauto.dao.impl.InterventoDAOImpl;
 import it.ha137ck.gestoreauto.entity.Intervento;
 import it.ha137ck.gestoreauto.util.Finestre;
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
 
-public class SchedaInterventiController {
+public class SchedaInterventiController extends SchedaBase<Intervento> {
 
-    @FXML private TableView<Intervento> tabella;
     @FXML private TableColumn<Intervento, Object> colData;
     @FXML private TableColumn<Intervento, Object> colKm;
     @FXML private TableColumn<Intervento, Object> colTipo;
@@ -23,8 +21,11 @@ public class SchedaInterventiController {
     @FXML private TableColumn<Intervento, Object> colCosto;
 
     private final InterventoDAO interventoDAO = new InterventoDAOImpl();
-    private String targa;
     private Runnable dopoSalvataggio = () -> {};
+
+    public SchedaInterventiController() {
+        super("intervento", "un intervento", "l'intervento selezionato");
+    }
 
     // Chiamato quando un intervento salvato può aver cambiato i km del veicolo
     public void setDopoSalvataggio(Runnable r) {
@@ -43,60 +44,24 @@ public class SchedaInterventiController {
         Finestre.colonnaCosto(colCosto);
     }
 
-    public void carica(String targa) {
-        this.targa = targa;
-        ricarica();
+    @Override
+    protected List<Intervento> leggi(String targa) throws SQLException {
+        return interventoDAO.getInterventiPerTarga(targa);
     }
 
-    private void ricarica() {
-        try {
-            tabella.setItems(FXCollections.observableArrayList(interventoDAO.getInterventiPerTarga(targa)));
-        } catch (SQLException e) {
-            Finestre.errore("Errore di lettura dal database: " + e.getMessage());
-        }
+    @Override
+    protected void cancella(Intervento i) throws SQLException {
+        interventoDAO.eliminaIntervento(i.getIdIntervento());
     }
 
-    @FXML
-    void aggiungi() {
-        apriForm(null);
+    @Override
+    protected boolean apriForm(Intervento esistente, String titolo) throws IOException {
+        return Finestre.<FormInterventoController>apriModale("form-intervento.fxml", titolo, f -> f.prepara(targa, esistente)).isSalvato();
     }
 
-    @FXML
-    void modifica() {
-        Intervento selezionato = tabella.getSelectionModel().getSelectedItem();
-        if (selezionato == null) {
-            Finestre.info("Seleziona un intervento.");
-            return;
-        }
-        apriForm(selezionato);
-    }
-
-    @FXML
-    void elimina() {
-        Intervento selezionato = tabella.getSelectionModel().getSelectedItem();
-        if (selezionato == null) {
-            Finestre.info("Seleziona un intervento.");
-            return;
-        }
-        if (!Finestre.conferma("Eliminare l'intervento selezionato?")) return;
-        try {
-            interventoDAO.eliminaIntervento(selezionato.getIdIntervento());
-        } catch (SQLException e) {
-            Finestre.errore("Errore del database: " + e.getMessage());
-        }
-        ricarica();
-    }
-
-    private void apriForm(Intervento esistente) {
-        try {
-            FormInterventoController form = Finestre.<FormInterventoController>apriModale("form-intervento.fxml",
-                    esistente == null ? "Aggiungi intervento" : "Modifica intervento", f -> f.prepara(targa, esistente));
-            if (form.isSalvato()) {
-                ricarica();
-                dopoSalvataggio.run();
-            }
-        } catch (IOException e) {
-            Finestre.errore("Impossibile aprire il form: " + e.getMessage());
-        }
+    @Override
+    protected void dopoSalvataggio() {
+        super.dopoSalvataggio();
+        dopoSalvataggio.run();
     }
 }

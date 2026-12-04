@@ -1,12 +1,16 @@
 package it.ha137ck.gestoreauto.dao.impl;
 
 import it.ha137ck.gestoreauto.dao.InterventoDAO;
-import it.ha137ck.gestoreauto.util.DatabaseManager;
 import it.ha137ck.gestoreauto.entity.Intervento;
-import java.sql.*;
-import java.time.LocalDate;
+import it.ha137ck.gestoreauto.util.DatabaseManager;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class InterventoDAOImpl implements InterventoDAO {
 
@@ -15,7 +19,7 @@ public class InterventoDAOImpl implements InterventoDAO {
         String sql = "INSERT INTO Interventi (targa_veicolo, data_intervento, km_al_momento, tipo_intervento, descrizione, costo_totale) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, i.getTargaVeicolo());
-            pstmt.setString(2, i.getDataIntervento() != null ? i.getDataIntervento().toString() : null);
+            pstmt.setString(2, Objects.toString(i.getDataIntervento(), null));
             pstmt.setInt(3, i.getKmAlMomento());
             pstmt.setString(4, i.getTipoIntervento());
             pstmt.setString(5, i.getDescrizione());
@@ -30,12 +34,12 @@ public class InterventoDAOImpl implements InterventoDAO {
         String sql = "SELECT * FROM Interventi WHERE targa_veicolo = ? ORDER BY data_intervento DESC";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, targa);
-            ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) {
-                String dataStr = rs.getString("data_intervento");
-                LocalDate data = (dataStr != null && !dataStr.isEmpty()) ? LocalDate.parse(dataStr) : null;
-                lista.add(new Intervento(rs.getInt("id_intervento"), rs.getString("targa_veicolo"), data,
-                        rs.getInt("km_al_momento"), rs.getString("tipo_intervento"), rs.getString("descrizione"), rs.getDouble("costo_totale")));
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(new Intervento(rs.getInt("id_intervento"), rs.getString("targa_veicolo"),
+                            DatabaseManager.leggiData(rs, "data_intervento"), rs.getInt("km_al_momento"),
+                            rs.getString("tipo_intervento"), rs.getString("descrizione"), rs.getDouble("costo_totale")));
+                }
             }
         }
         return lista;
@@ -45,7 +49,7 @@ public class InterventoDAOImpl implements InterventoDAO {
     public void aggiornaIntervento(Intervento i) throws SQLException {
         String sql = "UPDATE Interventi SET data_intervento = ?, km_al_momento = ?, tipo_intervento = ?, descrizione = ?, costo_totale = ? WHERE id_intervento = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, i.getDataIntervento() != null ? i.getDataIntervento().toString() : null);
+            pstmt.setString(1, Objects.toString(i.getDataIntervento(), null));
             pstmt.setInt(2, i.getKmAlMomento());
             pstmt.setString(3, i.getTipoIntervento());
             pstmt.setString(4, i.getDescrizione());
@@ -57,8 +61,8 @@ public class InterventoDAOImpl implements InterventoDAO {
 
     @Override
     public void eliminaIntervento(int idIntervento) throws SQLException {
-        String sql = "DELETE FROM Interventi WHERE id_intervento = ?";
-        try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseManager.connect();
+             PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Interventi WHERE id_intervento = ?")) {
             pstmt.setInt(1, idIntervento);
             pstmt.executeUpdate();
         }

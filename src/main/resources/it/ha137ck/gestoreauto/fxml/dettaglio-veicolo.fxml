@@ -31,33 +31,33 @@
                         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                     </padding>
                     <HBox spacing="16.0">
-                    <GridPane hgap="20.0" styleClass="card" vgap="14.0" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                        <padding>
-                            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
-                        </padding>
-                        <columnConstraints>
-                            <ColumnConstraints minWidth="170.0" />
-                            <ColumnConstraints hgrow="ALWAYS" />
-                        </columnConstraints>
-                        <Label styleClass="etichetta-campo" text="Targa" GridPane.rowIndex="0" />
-                        <Label styleClass="valore-campo" fx:id="valoreTarga" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                        <Label styleClass="etichetta-campo" text="Marca e Modello" GridPane.rowIndex="1" />
-                        <Label styleClass="valore-campo" fx:id="valoreMarcaModello" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <Label styleClass="etichetta-campo" text="Anno immatricolazione" GridPane.rowIndex="2" />
-                        <Label styleClass="valore-campo" fx:id="valoreAnno" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <Label styleClass="etichetta-campo" text="Alimentazione" GridPane.rowIndex="3" />
-                        <Label styleClass="valore-campo" fx:id="valoreAlimentazione" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <Label styleClass="etichetta-campo" text="Chilometraggio" GridPane.rowIndex="4" />
-                        <Label styleClass="valore-campo" fx:id="valoreKm" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                        <Label styleClass="etichetta-campo" text="Telaio (VIN)" GridPane.rowIndex="5" />
-                        <Label styleClass="valore-campo" fx:id="valoreVIN" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                        <Label styleClass="etichetta-campo" text="Misura pneumatici" GridPane.rowIndex="6" />
-                        <Label styleClass="valore-campo" fx:id="valorePneumatici" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                    </GridPane>
-                    <StackPane fx:id="riquadroFoto" onMouseClicked="#scegliFoto" prefHeight="240.0" prefWidth="240.0" minWidth="240.0" styleClass="riquadro-foto">
-                        <ImageView fx:id="vistaFoto" fitHeight="236.0" fitWidth="236.0" preserveRatio="true" />
-                        <Label fx:id="testoFoto" text="Premi per aggiungere una foto" textAlignment="CENTER" wrapText="true" />
-                    </StackPane>
+                        <GridPane hgap="20.0" styleClass="card" vgap="14.0" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <padding>
+                                <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+                            </padding>
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="170.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <Label styleClass="etichetta-campo" text="Targa" GridPane.rowIndex="0" />
+                            <Label styleClass="valore-campo" fx:id="valoreTarga" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                            <Label styleClass="etichetta-campo" text="Marca e Modello" GridPane.rowIndex="1" />
+                            <Label styleClass="valore-campo" fx:id="valoreMarcaModello" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            <Label styleClass="etichetta-campo" text="Anno immatricolazione" GridPane.rowIndex="2" />
+                            <Label styleClass="valore-campo" fx:id="valoreAnno" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                            <Label styleClass="etichetta-campo" text="Alimentazione" GridPane.rowIndex="3" />
+                            <Label styleClass="valore-campo" fx:id="valoreAlimentazione" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            <Label styleClass="etichetta-campo" text="Chilometraggio" GridPane.rowIndex="4" />
+                            <Label styleClass="valore-campo" fx:id="valoreKm" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                            <Label styleClass="etichetta-campo" text="Telaio (VIN)" GridPane.rowIndex="5" />
+                            <Label styleClass="valore-campo" fx:id="valoreVIN" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                            <Label styleClass="etichetta-campo" text="Misura pneumatici" GridPane.rowIndex="6" />
+                            <Label styleClass="valore-campo" fx:id="valorePneumatici" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        </GridPane>
+                        <StackPane fx:id="riquadroFoto" onMouseClicked="#scegliFoto" prefHeight="240.0" prefWidth="240.0" minWidth="240.0" styleClass="riquadro-foto">
+                            <ImageView fx:id="vistaFoto" fitHeight="236.0" fitWidth="236.0" preserveRatio="true" />
+                            <Label fx:id="testoFoto" text="Premi per aggiungere una foto" textAlignment="CENTER" wrapText="true" />
+                        </StackPane>
                     </HBox>
                     <HBox>
                         <Button onAction="#modificaVeicolo" styleClass="primario" text="Modifica Dati Veicolo" />

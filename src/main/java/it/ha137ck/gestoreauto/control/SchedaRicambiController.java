@@ -1,26 +1,24 @@
 package it.ha137ck.gestoreauto.control;
 
+import it.ha137ck.gestoreauto.HelloApplication;
 import it.ha137ck.gestoreauto.dao.RicambioDAO;
 import it.ha137ck.gestoreauto.dao.impl.RicambioDAOImpl;
 import it.ha137ck.gestoreauto.entity.Ricambio;
 import it.ha137ck.gestoreauto.util.Finestre;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import it.ha137ck.gestoreauto.HelloApplication;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
 
-public class SchedaRicambiController {
+public class SchedaRicambiController extends SchedaBase<Ricambio> {
 
-    @FXML private TableView<Ricambio> tabella;
     @FXML private TableColumn<Ricambio, Object> colNome;
     @FXML private TableColumn<Ricambio, Object> colOem;
     @FXML private TableColumn<Ricambio, Object> colDescrizione;
@@ -30,7 +28,10 @@ public class SchedaRicambiController {
     @FXML private VBox boxLink;
 
     private final RicambioDAO ricambioDAO = new RicambioDAOImpl();
-    private String targa;
+
+    public SchedaRicambiController() {
+        super("ricambio", "un ricambio", "il ricambio selezionato");
+    }
 
     @FXML
     public void initialize() {
@@ -61,57 +62,18 @@ public class SchedaRicambiController {
         }
     }
 
-    public void carica(String targa) {
-        this.targa = targa;
-        ricarica();
+    @Override
+    protected List<Ricambio> leggi(String targa) throws SQLException {
+        return ricambioDAO.getRicambiPerTarga(targa);
     }
 
-    private void ricarica() {
-        try {
-            tabella.setItems(FXCollections.observableArrayList(ricambioDAO.getRicambiPerTarga(targa)));
-        } catch (SQLException e) {
-            Finestre.errore("Errore di lettura dal database: " + e.getMessage());
-        }
+    @Override
+    protected void cancella(Ricambio r) throws SQLException {
+        ricambioDAO.eliminaRicambio(r.getIdRicambio());
     }
 
-    @FXML
-    void aggiungi() {
-        apriForm(null);
-    }
-
-    @FXML
-    void modifica() {
-        Ricambio selezionato = tabella.getSelectionModel().getSelectedItem();
-        if (selezionato == null) {
-            Finestre.info("Seleziona un ricambio.");
-            return;
-        }
-        apriForm(selezionato);
-    }
-
-    @FXML
-    void elimina() {
-        Ricambio selezionato = tabella.getSelectionModel().getSelectedItem();
-        if (selezionato == null) {
-            Finestre.info("Seleziona un ricambio.");
-            return;
-        }
-        if (!Finestre.conferma("Eliminare il ricambio selezionato?")) return;
-        try {
-            ricambioDAO.eliminaRicambio(selezionato.getIdRicambio());
-        } catch (SQLException e) {
-            Finestre.errore("Errore del database: " + e.getMessage());
-        }
-        ricarica();
-    }
-
-    private void apriForm(Ricambio esistente) {
-        try {
-            FormRicambioController form = Finestre.<FormRicambioController>apriModale("form-ricambio.fxml",
-                    esistente == null ? "Aggiungi ricambio" : "Modifica ricambio", f -> f.prepara(targa, esistente));
-            if (form.isSalvato()) ricarica();
-        } catch (IOException e) {
-            Finestre.errore("Impossibile aprire il form: " + e.getMessage());
-        }
+    @Override
+    protected boolean apriForm(Ricambio esistente, String titolo) throws IOException {
+        return Finestre.<FormRicambioController>apriModale("form-ricambio.fxml", titolo, f -> f.prepara(targa, esistente)).isSalvato();
     }
 }

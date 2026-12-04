@@ -4,24 +4,13 @@ import it.ha137ck.gestoreauto.dao.impl.RicambioDAOImpl;
 import it.ha137ck.gestoreauto.dao.impl.VeicoloDAOImpl;
 import it.ha137ck.gestoreauto.entity.Ricambio;
 import it.ha137ck.gestoreauto.entity.Veicolo;
-import it.ha137ck.gestoreauto.util.DatabaseManager;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import java.io.File;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class DaoBugNotiTest {
-
-    @BeforeAll
-    static void creaDatabaseTemporaneo() throws Exception {
-        File f = File.createTempFile("gestore_auto_test", ".db");
-        f.deleteOnExit();
-        System.setProperty("gestoreauto.db", f.getAbsolutePath()); // prima del primo uso di DatabaseManager
-        DatabaseManager.inizializzaDatabase();
-    }
+class DaoBugNotiTest extends BaseDbTest {
 
     @Test
     void annoNullRestaNull() throws Exception {

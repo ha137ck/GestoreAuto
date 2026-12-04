@@ -115,7 +115,7 @@ public class Finestre {
     }
 
     private static final NumberFormat EURO = NumberFormat.getCurrencyInstance(Locale.ITALY);
-    private static final DateTimeFormatter DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    public static final DateTimeFormatter DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     // Mostra i valori della colonna come "120,00 €"
     public static <S> void colonnaCosto(TableColumn<S, Object> colonna) {

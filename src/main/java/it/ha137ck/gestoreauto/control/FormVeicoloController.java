@@ -3,7 +3,6 @@ package it.ha137ck.gestoreauto.control;
 import it.ha137ck.gestoreauto.dao.VeicoloDAO;
 import it.ha137ck.gestoreauto.dao.impl.VeicoloDAOImpl;
 import it.ha137ck.gestoreauto.entity.Veicolo;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -50,7 +49,7 @@ public class FormVeicoloController {
     }
 
     @FXML
-    void salva(ActionEvent event) {
+    void salva() {
         String targa = campoTarga.getText().trim().toUpperCase();
         String marcaModello = campoMarcaModello.getText().trim();
         if (targa.isEmpty() || marcaModello.isEmpty()) {
@@ -86,11 +85,11 @@ public class FormVeicoloController {
             return;
         }
         salvato = true;
-        annulla(event);
+        annulla();
     }
 
     @FXML
-    void annulla(ActionEvent event) {
+    void annulla() {
         campoTarga.getScene().getWindow().hide();
     }
 }
