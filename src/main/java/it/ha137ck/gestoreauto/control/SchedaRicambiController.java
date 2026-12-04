@@ -34,6 +34,7 @@ public class SchedaRicambiController {
 
     @FXML
     public void initialize() {
+        Finestre.doppioClick(tabella, this::modifica);
         colNome.setCellValueFactory(new PropertyValueFactory<>("nomeRicambio"));
         colOem.setCellValueFactory(new PropertyValueFactory<>("codiceOEM"));
         colDescrizione.setCellValueFactory(new PropertyValueFactory<>("descrizione"));

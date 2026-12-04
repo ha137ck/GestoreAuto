@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -78,6 +79,7 @@ public class DatabaseManager {
                 + "data_segnalazione TEXT, "
                 + "urgenza TEXT, "
                 + "stato TEXT, "
+                + "codice_errore TEXT, "
                 + "FOREIGN KEY(targa_veicolo) REFERENCES Veicoli(targa) ON DELETE CASCADE"
                 + ");";
 
@@ -104,6 +106,13 @@ public class DatabaseManager {
             stmt.execute(tabellaManutenzioniFuture);
             stmt.execute(tabellaProblemi);
             stmt.execute(tabellaRicambi);
+
+            // Unica migrazione: i database creati prima del campo "codice di errore" non hanno la colonna
+            boolean haCodiceErrore = false;
+            try (ResultSet rs = stmt.executeQuery("PRAGMA table_info(Problemi)")) {
+                while (rs.next()) haCodiceErrore |= "codice_errore".equals(rs.getString("name"));
+            }
+            if (!haCodiceErrore) stmt.execute("ALTER TABLE Problemi ADD COLUMN codice_errore TEXT");
 
             System.out.println("Database inizializzato con successo! Tabelle pronte.");
 

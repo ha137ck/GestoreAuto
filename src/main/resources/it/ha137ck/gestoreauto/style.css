@@ -27,7 +27,13 @@
 .valore-campo { -fx-text-fill: #E6EDF3; }
 .errore { -fx-text-fill: #F85149; }
 .avviso { -fx-background-color: #161B22; -fx-border-color: #D29922; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 14; -fx-text-fill: #E3B341; -fx-max-width: infinity; }
-.form { -fx-background-color: #0D1117; -fx-min-width: 480px; }
+.table-cell.cella-imminente { -fx-alignment: CENTER; -fx-padding: 0; }
+.triangolo, .numero-triangolo { -fx-text-overrun: clip; }
+.triangolo { -fx-text-fill: #F85149; -fx-font-size: 22px; }
+.numero-triangolo { -fx-text-fill: white; -fx-font-size: 9px; -fx-font-weight: bold; -fx-translate-y: 2px; }
+.riquadro-foto { -fx-background-color: #0D1117; -fx-border-color: #30363D; -fx-border-style: dashed; -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand; }
+.riquadro-foto:hover { -fx-border-color: #2F81F7; }
+.form {-fx-background-color: #0D1117; -fx-min-width: 480px; }
 .form .grid-pane > .label { -fx-text-fill: #8B949E; }
 
 .card {
@@ -108,18 +114,20 @@
 .date-picker-popup .spinner .button { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 4 8; }
 .date-picker-popup .spinner .button .left-arrow, .date-picker-popup .spinner .button .right-arrow { -fx-background-color: #8B949E; }
 .date-picker-popup .spinner .label { -fx-text-fill: #E6EDF3; -fx-font-weight: bold; }
-.date-picker-popup .day-name-cell, .date-picker-popup .week-number-cell { -fx-text-fill: #8B949E; -fx-background-color: transparent; }
-.date-picker-popup .day-cell { -fx-background-color: transparent; -fx-background-radius: 6; -fx-text-fill: #E6EDF3; }
-.date-picker-popup .day-cell:hover { -fx-background-color: #21262D; }
-.date-picker-popup .day-cell:selected { -fx-background-color: #2F81F7; -fx-text-fill: white; }
-.date-picker-popup .day-cell.today { -fx-border-color: #2F81F7; -fx-border-radius: 6; }
-.date-picker-popup .day-cell.previous-month, .date-picker-popup .day-cell.next-month { -fx-text-fill: #484F58; }
-.date-picker-popup .day-cell:disabled { -fx-opacity: 0.4; }
+.date-picker-popup > .calendar-grid, .date-picker-popup .calendar-grid { -fx-background-color: #161B22; }
+.date-picker-popup .calendar-grid .day-name-cell, .date-picker-popup .calendar-grid .week-number-cell { -fx-text-fill: #8B949E; -fx-background-color: transparent; -fx-border-color: transparent; }
+.date-picker-popup .calendar-grid .day-cell { -fx-background-color: #161B22; -fx-background-insets: 0; -fx-background-radius: 6; -fx-border-color: transparent; -fx-text-fill: #E6EDF3; }
+.date-picker-popup .calendar-grid .day-cell:hover { -fx-background-color: #21262D; }
+.date-picker-popup .calendar-grid .day-cell:selected, .date-picker-popup .calendar-grid .day-cell:focused { -fx-background-color: #2F81F7; -fx-text-fill: white; }
+.date-picker-popup .calendar-grid .day-cell.today { -fx-border-color: #2F81F7; -fx-border-radius: 6; }
+.date-picker-popup .calendar-grid .day-cell.previous-month, .date-picker-popup .calendar-grid .day-cell.next-month { -fx-text-fill: #484F58; }
+.date-picker-popup .calendar-grid .day-cell:disabled { -fx-opacity: 0.4; }
 
 .check-box { -fx-text-fill: #E6EDF3; }
 .check-box > .box { -fx-background-color: #0D1117; -fx-background-insets: 0; -fx-background-radius: 4; -fx-border-color: #30363D; -fx-border-radius: 4; }
 .check-box:selected > .box { -fx-background-color: #2F81F7; -fx-border-color: #2F81F7; }
-.check-box > .box > .mark { -fx-background-color: white; }
+.check-box > .box > .mark { -fx-background-color: transparent; }
+.check-box:selected > .box > .mark { -fx-background-color: white; }
 
 .context-menu, .tooltip { -fx-background-color: #161B22; -fx-background-radius: 8; -fx-border-color: #30363D; -fx-border-radius: 8; -fx-text-fill: #E6EDF3; }
 .menu-item { -fx-background-radius: 6; }

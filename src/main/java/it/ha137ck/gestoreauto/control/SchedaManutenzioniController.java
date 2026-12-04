@@ -28,6 +28,7 @@ public class SchedaManutenzioniController {
 
     @FXML
     public void initialize() {
+        Finestre.doppioClick(tabella, this::modifica);
         colData.setCellValueFactory(new PropertyValueFactory<>("dataPrevista"));
         Finestre.colonnaData(colData);
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipoManutenzione"));

@@ -12,8 +12,9 @@ public class ProblemaDAOImpl implements ProblemaDAO {
 
     @Override
     public void inserisciProblema(Problema p) throws SQLException {
-        String sql = "INSERT INTO Problemi (targa_veicolo, tipo_problema, descrizione, data_segnalazione, urgenza, stato) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Problemi (targa_veicolo, tipo_problema, descrizione, data_segnalazione, urgenza, stato, codice_errore) VALUES (?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(7, p.getCodiceErrore());
             pstmt.setString(1, p.getTargaVeicolo());
             pstmt.setString(2, p.getTipoProblema());
             pstmt.setString(3, p.getDescrizione());
@@ -35,7 +36,7 @@ public class ProblemaDAOImpl implements ProblemaDAO {
                 String dataStr = rs.getString("data_segnalazione");
                 LocalDate data = (dataStr != null && !dataStr.isEmpty()) ? LocalDate.parse(dataStr) : null;
                 lista.add(new Problema(rs.getInt("id_problema"), rs.getString("targa_veicolo"), rs.getString("tipo_problema"),
-                        rs.getString("descrizione"), data, rs.getString("urgenza"), rs.getString("stato")));
+                        rs.getString("descrizione"), data, rs.getString("urgenza"), rs.getString("stato"), rs.getString("codice_errore")));
             }
         }
         return lista;
@@ -43,14 +44,15 @@ public class ProblemaDAOImpl implements ProblemaDAO {
 
     @Override
     public void aggiornaProblema(Problema p) throws SQLException {
-        String sql = "UPDATE Problemi SET tipo_problema = ?, descrizione = ?, data_segnalazione = ?, urgenza = ?, stato = ? WHERE id_problema = ?";
+        String sql = "UPDATE Problemi SET tipo_problema = ?, descrizione = ?, data_segnalazione = ?, urgenza = ?, stato = ?, codice_errore = ? WHERE id_problema = ?";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(6, p.getCodiceErrore());
             pstmt.setString(1, p.getTipoProblema());
             pstmt.setString(2, p.getDescrizione());
             pstmt.setString(3, p.getDataSegnalazione() != null ? p.getDataSegnalazione().toString() : null);
             pstmt.setString(4, p.getUrgenza());
             pstmt.setString(5, p.getStato());
-            pstmt.setInt(6, p.getIdProblema());
+            pstmt.setInt(7, p.getIdProblema());
             pstmt.executeUpdate();
         }
     }

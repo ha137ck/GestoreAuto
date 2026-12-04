@@ -19,6 +19,7 @@ public class FormProblemaController {
     @FXML private DatePicker campoData;
     @FXML private ComboBox<String> comboUrgenza;
     @FXML private ComboBox<String> comboStato;
+    @FXML private TextField campoCodiceErrore;
     @FXML private TextArea campoDescrizione;
     @FXML private Label etichettaErrore;
 
@@ -51,6 +52,7 @@ public class FormProblemaController {
         campoData.setValue(esistente.getDataSegnalazione());
         if (esistente.getUrgenza() != null) comboUrgenza.setValue(esistente.getUrgenza());
         if (esistente.getStato() != null) comboStato.setValue(esistente.getStato());
+        campoCodiceErrore.setText(esistente.getCodiceErrore());
         campoDescrizione.setText(esistente.getDescrizione());
     }
 
@@ -62,7 +64,8 @@ public class FormProblemaController {
             return;
         }
         Problema p = new Problema(esistente == null ? 0 : esistente.getIdProblema(), targa, tipo,
-                campoDescrizione.getText().trim(), campoData.getValue(), comboUrgenza.getValue(), comboStato.getValue());
+                campoDescrizione.getText().trim(), campoData.getValue(), comboUrgenza.getValue(), comboStato.getValue(),
+                campoCodiceErrore.getText().trim());
         try {
             if (esistente == null) problemaDAO.inserisciProblema(p);
             else problemaDAO.aggiornaProblema(p);

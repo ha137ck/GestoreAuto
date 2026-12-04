@@ -33,6 +33,7 @@ public class SchedaInterventiController {
 
     @FXML
     public void initialize() {
+        Finestre.doppioClick(tabella, this::modifica);
         colData.setCellValueFactory(new PropertyValueFactory<>("dataIntervento"));
         Finestre.colonnaData(colData);
         colKm.setCellValueFactory(new PropertyValueFactory<>("kmAlMomento"));

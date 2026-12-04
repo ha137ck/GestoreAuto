@@ -16,7 +16,7 @@
             <TableColumn fx:id="colData" prefWidth="110.0" text="Data prevista" />
             <TableColumn fx:id="colTipo" prefWidth="150.0" text="Tipo" />
             <TableColumn fx:id="colDescrizione" prefWidth="300.0" text="Descrizione" />
-            <TableColumn fx:id="colCosto" prefWidth="100.0" text="Costo previsto" />
+            <TableColumn fx:id="colCosto" minWidth="140.0" prefWidth="140.0" text="Costo previsto" />
             <TableColumn fx:id="colCompletata" prefWidth="90.0" text="Completata" />
         </columns>
     </TableView>

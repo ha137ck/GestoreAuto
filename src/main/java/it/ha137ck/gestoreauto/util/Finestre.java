@@ -8,6 +8,9 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
+import javafx.scene.input.MouseButton;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -19,6 +22,17 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 public class Finestre {
+
+    // Doppio click su una riga (non su spazio vuoto) esegue l'azione; la riga è già selezionata dal primo click
+    public static <S> void doppioClick(TableView<S> tabella, Runnable azione) {
+        tabella.setRowFactory(t -> {
+            TableRow<S> riga = new TableRow<>();
+            riga.setOnMouseClicked(e -> {
+                if (e.getButton() == MouseButton.PRIMARY && e.getClickCount() == 2 && !riga.isEmpty()) azione.run();
+            });
+            return riga;
+        });
+    }
 
     // Apre un FXML come finestra modale; "prepara" riceve il controller prima della visualizzazione
     public static <C> C apriModale(String fxml, String titolo, Consumer<C> prepara) throws IOException {

@@ -20,6 +20,7 @@ public class SchedaProblemiController {
     @FXML private TableColumn<Problema, Object> colTipo;
     @FXML private TableColumn<Problema, Object> colUrgenza;
     @FXML private TableColumn<Problema, Object> colStato;
+    @FXML private TableColumn<Problema, Object> colCodice;
     @FXML private TableColumn<Problema, Object> colDescrizione;
 
     private final ProblemaDAO problemaDAO = new ProblemaDAOImpl();
@@ -27,11 +28,13 @@ public class SchedaProblemiController {
 
     @FXML
     public void initialize() {
+        Finestre.doppioClick(tabella, this::modifica);
         colData.setCellValueFactory(new PropertyValueFactory<>("dataSegnalazione"));
         Finestre.colonnaData(colData);
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipoProblema"));
         colUrgenza.setCellValueFactory(new PropertyValueFactory<>("urgenza"));
         colStato.setCellValueFactory(new PropertyValueFactory<>("stato"));
+        colCodice.setCellValueFactory(new PropertyValueFactory<>("codiceErrore"));
         colDescrizione.setCellValueFactory(new PropertyValueFactory<>("descrizione"));
     }
 

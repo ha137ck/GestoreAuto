@@ -5,7 +5,16 @@ import it.ha137ck.gestoreauto.dao.impl.VeicoloDAOImpl;
 import it.ha137ck.gestoreauto.dao.impl.ManutenzioneFuturaDAOImpl;
 import it.ha137ck.gestoreauto.entity.ManutenzioneFutura;
 import it.ha137ck.gestoreauto.entity.Veicolo;
+import it.ha137ck.gestoreauto.util.FotoVeicoli;
+import java.util.Map;
+import javafx.scene.layout.StackPane;
+import java.util.stream.Collectors;
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
@@ -31,9 +40,16 @@ public class MainController {
     @FXML private TableColumn<Veicolo, Integer> colAnno;
     @FXML private TableColumn<Veicolo, Integer> colKm;
 
+    @FXML private TableColumn<Veicolo, Veicolo> colFoto;
+    @FXML private TableColumn<Veicolo, Veicolo> colImminente;
+
     @FXML private Label avvisoScadenze;
 
     private static final int GIORNI_PREAVVISO = 30;
+    private static final int GIORNI_IMMINENTE = 15;
+    private static final double LATO_FOTO = 40;
+    // targhe con una scadenza entro GIORNI_IMMINENTE giorni (comprese le scadute)
+    private Map<String, Long> scadenzeImminenti = Map.of();
     private static final DateTimeFormatter DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private VeicoloDAO veicoloDAO;
@@ -49,6 +65,37 @@ public class MainController {
         colMarca.setCellValueFactory(new PropertyValueFactory<>("marcaModello"));
         colAnno.setCellValueFactory(new PropertyValueFactory<>("annoImmatricolazione"));
         colKm.setCellValueFactory(new PropertyValueFactory<>("chilometraggio"));
+
+        colFoto.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue()));
+        colFoto.setCellFactory(c -> new TableCell<>() {
+            private final ImageView vista = new ImageView();
+            { vista.setFitWidth(LATO_FOTO); vista.setFitHeight(LATO_FOTO); vista.setPreserveRatio(true); }
+            @Override protected void updateItem(Veicolo v, boolean vuota) {
+                super.updateItem(v, vuota);
+                Image foto = vuota || v == null ? null : FotoVeicoli.carica(v.getTarga(), LATO_FOTO * 2);
+                vista.setImage(foto);
+                setGraphic(foto == null ? null : vista);
+            }
+        });
+        colImminente.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue()));
+        colImminente.setCellFactory(c -> new TableCell<>() {
+            private final Label triangolo = new Label("▲");
+            private final Label numero = new Label();
+            private final StackPane icona = new StackPane(triangolo, numero);
+            {
+                getStyleClass().add("cella-imminente");
+                triangolo.getStyleClass().add("triangolo");
+                numero.getStyleClass().add("numero-triangolo");
+            }
+            @Override protected void updateItem(Veicolo v, boolean vuota) {
+                super.updateItem(v, vuota);
+                int n = vuota || v == null ? 0 : scadenzeImminenti.getOrDefault(v.getTarga(), 0L).intValue();
+                numero.setText(String.valueOf(n));
+                setGraphic(n > 0 ? icona : null);
+                setTooltip(n > 0 ? new Tooltip(n + (n == 1 ? " scadenza" : " scadenze") + " entro " + GIORNI_IMMINENTE + " giorni") : null);
+            }
+        });
+        Finestre.doppioClick(tabellaVeicoli, () -> gestisciAutoSelezionata(null));
 
         // 2. Carichiamo i dati
         caricaDatiTabella();
@@ -86,6 +133,13 @@ public class MainController {
         } catch (SQLException e) {
             Finestre.errore("Errore di lettura dal database: " + e.getMessage());
             return;
+        }
+
+        try {
+            scadenzeImminenti = new ManutenzioneFuturaDAOImpl().getScadenzeEntro(LocalDate.now().plusDays(GIORNI_IMMINENTE))
+                    .stream().collect(Collectors.groupingBy(ManutenzioneFutura::getTargaVeicolo, Collectors.counting()));
+        } catch (SQLException e) {
+            Finestre.errore("Errore di lettura dal database: " + e.getMessage());
         }
 
         // JavaFX usa una lista speciale chiamata ObservableList per aggiornare la grafica in automatico
@@ -138,6 +192,7 @@ public class MainController {
             Finestre.errore("Errore del database: " + e.getMessage());
             return;
         }
+        FotoVeicoli.elimina(autoSelezionata.getTarga());
         caricaDatiTabella();
     }
 }

@@ -12,6 +12,13 @@ public class Problema {
     private LocalDate dataSegnalazione;
     private String urgenza;
     private String stato;
+    private String codiceErrore; // facoltativo
+
+    public Problema(int idProblema, String targaVeicolo, String tipoProblema, String descrizione,
+                    LocalDate dataSegnalazione, String urgenza, String stato, String codiceErrore) {
+        this(idProblema, targaVeicolo, tipoProblema, descrizione, dataSegnalazione, urgenza, stato);
+        this.codiceErrore = codiceErrore;
+    }
 
     public Problema(int idProblema, String targaVeicolo, String tipoProblema, String descrizione,
                     LocalDate dataSegnalazione, String urgenza, String stato) {
@@ -66,6 +73,12 @@ public class Problema {
     }
     public void setStato(String stato) {
         this.stato = stato;
+    }
+    public String getCodiceErrore() {
+        return codiceErrore;
+    }
+    public void setCodiceErrore(String codiceErrore) {
+        this.codiceErrore = codiceErrore;
     }
 
 

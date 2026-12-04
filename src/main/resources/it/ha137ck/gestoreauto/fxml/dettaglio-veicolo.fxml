@@ -7,6 +7,8 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
@@ -28,7 +30,8 @@
                     <padding>
                         <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                     </padding>
-                    <GridPane hgap="20.0" styleClass="card" vgap="14.0">
+                    <HBox spacing="16.0">
+                    <GridPane hgap="20.0" styleClass="card" vgap="14.0" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                         <padding>
                             <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
                         </padding>
@@ -51,6 +54,11 @@
                         <Label styleClass="etichetta-campo" text="Misura pneumatici" GridPane.rowIndex="6" />
                         <Label styleClass="valore-campo" fx:id="valorePneumatici" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                     </GridPane>
+                    <StackPane fx:id="riquadroFoto" onMouseClicked="#scegliFoto" prefHeight="240.0" prefWidth="240.0" minWidth="240.0" styleClass="riquadro-foto">
+                        <ImageView fx:id="vistaFoto" fitHeight="236.0" fitWidth="236.0" preserveRatio="true" />
+                        <Label fx:id="testoFoto" text="Premi per aggiungere una foto" textAlignment="CENTER" wrapText="true" />
+                    </StackPane>
+                    </HBox>
                     <HBox>
                         <Button onAction="#modificaVeicolo" styleClass="primario" text="Modifica Dati Veicolo" />
                     </HBox>

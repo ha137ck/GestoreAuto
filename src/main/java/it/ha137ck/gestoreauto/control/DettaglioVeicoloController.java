@@ -5,13 +5,22 @@ import it.ha137ck.gestoreauto.dao.impl.VeicoloDAOImpl;
 import it.ha137ck.gestoreauto.entity.Veicolo;
 import it.ha137ck.gestoreauto.util.Finestre;
 import javafx.fxml.FXML;
+import it.ha137ck.gestoreauto.util.FotoVeicoli;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
+import javafx.stage.FileChooser;
 
+import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
 
 public class DettaglioVeicoloController {
 
+    @FXML private StackPane riquadroFoto;
+    @FXML private ImageView vistaFoto;
+    @FXML private Label testoFoto;
     @FXML private Label etichettaVeicolo;
     @FXML private Label valoreTarga;
     @FXML private Label valoreMarcaModello;
@@ -38,8 +47,31 @@ public class DettaglioVeicoloController {
         schedaRicambiController.carica(v.getTarga());
     }
 
+    @FXML
+    void scegliFoto() {
+        FileChooser scelta = new FileChooser();
+        scelta.setTitle("Scegli la foto del veicolo");
+        scelta.getExtensionFilters().add(new FileChooser.ExtensionFilter("Immagini", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp"));
+        File file = scelta.showOpenDialog(riquadroFoto.getScene().getWindow());
+        if (file == null) return;
+        try {
+            FotoVeicoli.salva(veicolo.getTarga(), file.toPath());
+        } catch (IOException e) {
+            Finestre.errore("Impossibile salvare la foto: " + e.getMessage());
+            return;
+        }
+        mostraFoto();
+    }
+
+    private void mostraFoto() {
+        Image foto = FotoVeicoli.carica(veicolo.getTarga(), 472);
+        vistaFoto.setImage(foto);
+        testoFoto.setVisible(foto == null);
+    }
+
     private void mostra(Veicolo v) {
         veicolo = v;
+        mostraFoto();
         etichettaVeicolo.setText(v.getTarga() + " – " + v.getMarcaModello());
         valoreTarga.setText(v.getTarga());
         valoreMarcaModello.setText(v.getMarcaModello());
