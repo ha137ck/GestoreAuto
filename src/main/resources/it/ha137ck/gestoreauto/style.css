@@ -119,7 +119,7 @@
 }
 .list-view { -fx-background-color: #161B22; }
 .list-cell { -fx-background-color: transparent; -fx-text-fill: #E6EDF3; -fx-background-radius: 6; -fx-padding: 7 12; }
-.list-cell:hover { -fx-background-color: #21262D; }
+.list-cell:filled:hover { -fx-background-color: #21262D; }
 .list-cell:filled:selected, .list-cell:filled:selected:hover { -fx-background-color: #2F81F7; -fx-text-fill: white; }
 
 .date-picker-popup {

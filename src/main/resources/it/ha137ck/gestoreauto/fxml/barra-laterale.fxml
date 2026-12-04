@@ -20,7 +20,7 @@
     <ToggleButton maxWidth="Infinity" onAction="#vai" selected="true" styleClass="voce-menu" text="Dashboard" toggleGroup="$menu" userData="dashboard">
         <graphic><Region styleClass="ico-menu, ico-dashboard" /></graphic>
     </ToggleButton>
-    <ToggleButton maxWidth="Infinity" onAction="#vai" styleClass="voce-menu" text="Veicoli" toggleGroup="$menu" userData="main-view">
+    <ToggleButton id="voceVeicoli" maxWidth="Infinity" onAction="#vai" styleClass="voce-menu" text="Veicoli" toggleGroup="$menu" userData="main-view">
         <graphic><Region styleClass="ico-menu, ico-veicoli" /></graphic>
     </ToggleButton>
     <ToggleButton maxWidth="Infinity" onAction="#vai" styleClass="voce-menu" text="Interventi" toggleGroup="$menu" userData="interventi">

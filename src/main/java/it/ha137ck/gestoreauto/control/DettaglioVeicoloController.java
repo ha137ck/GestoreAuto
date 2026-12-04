@@ -7,6 +7,7 @@ import it.ha137ck.gestoreauto.util.Finestre;
 import it.ha137ck.gestoreauto.util.FotoVeicoli;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
@@ -37,6 +38,14 @@ public class DettaglioVeicoloController {
 
     private final VeicoloDAO veicoloDAO = new VeicoloDAOImpl();
     private Veicolo veicolo;
+
+    @FXML
+    public void initialize() {
+        // il dettaglio fa parte della sezione Veicoli: il menu laterale lo mostra anche se ci si arriva da Dashboard o Scadenze
+        etichettaVeicolo.sceneProperty().addListener((o, prima, scena) -> {
+            if (scena != null && scena.lookup("#voceVeicoli") instanceof ToggleButton voce) voce.setSelected(true);
+        });
+    }
 
     public void setVeicolo(Veicolo v) {
         mostra(v);
