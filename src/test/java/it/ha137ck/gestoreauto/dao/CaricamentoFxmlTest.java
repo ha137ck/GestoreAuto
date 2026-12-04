@@ -16,6 +16,7 @@ class CaricamentoFxmlTest extends BaseDbTest {
 
     @Test
     void tuttiGliFxmlSiCaricano() throws Exception {
+        System.setProperty("javafx.enablePreview", "true"); // HeaderBar in barra-titolo.fxml (vedi HelloApplication)
         CountDownLatch avvio = new CountDownLatch(1);
         try { Platform.startup(avvio::countDown); } catch (IllegalStateException e) { avvio.countDown(); }
         avvio.await();

@@ -4,23 +4,31 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.HeaderBar?>
 <?import javafx.scene.layout.Region?>
 
-<!-- Barra del titolo personalizzata: la finestra principale è UNDECORATED -->
-<HBox alignment="CENTER_LEFT" minHeight="40.0" prefHeight="40.0" spacing="10.0" styleClass="barra-titolo"
-      onMousePressed="#premuto" onMouseDragged="#trascinato" onMouseReleased="#rilasciato" onMouseClicked="#cliccato"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.ha137ck.gestoreauto.control.BarraTitoloController">
-    <ImageView fx:id="icona" fitHeight="24.0" fitWidth="24.0" preserveRatio="true" />
-    <Label styleClass="titolo-finestra" text="Gestore Auto Personale" />
-    <Region HBox.hgrow="ALWAYS" />
-    <Button focusTraversable="false" onAction="#riduci" styleClass="pulsante-barra">
-        <graphic><Region styleClass="ico-riduci" /></graphic>
-    </Button>
-    <Button fx:id="pulsanteMassimizza" focusTraversable="false" onAction="#massimizzaRipristina" styleClass="pulsante-barra">
-        <graphic><Region fx:id="icoMassimizza" styleClass="ico-massimizza" /></graphic>
-    </Button>
-    <Button focusTraversable="false" onAction="#chiudi" styleClass="pulsante-barra, pulsante-chiudi">
-        <graphic><Region styleClass="ico-chiudi" /></graphic>
-    </Button>
-</HBox>
+<!-- Barra del titolo della finestra EXTENDED: trascinamento, doppio click e aggancio ai bordi li gestisce Windows.
+     Icona e titolo sono "mouseTransparent", così anche lì si trascina la finestra (lo sfondo dell'HeaderBar è trascinabile).
+     I pulsanti hanno un HeaderBar.buttonType: JavaFX esegue l'azione e Windows mostra gli Snap Layouts su "massimizza". -->
+<HeaderBar minHeight="40.0" prefHeight="40.0" styleClass="barra-titolo"
+           xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.ha137ck.gestoreauto.control.BarraTitoloController">
+    <leading>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" mouseTransparent="true" styleClass="barra-titolo-sinistra">
+            <ImageView fx:id="icona" fitHeight="24.0" fitWidth="24.0" preserveRatio="true" />
+            <Label styleClass="titolo-finestra" text="Gestore Auto Personale" />
+        </HBox>
+    </leading>
+    <trailing>
+        <HBox>
+            <Button focusTraversable="false" HeaderBar.buttonType="ICONIFY" styleClass="pulsante-barra">
+                <graphic><Region styleClass="ico-riduci" /></graphic>
+            </Button>
+            <Button focusTraversable="false" HeaderBar.buttonType="MAXIMIZE" styleClass="pulsante-barra">
+                <graphic><Region styleClass="ico-massimizza" /></graphic>
+            </Button>
+            <Button focusTraversable="false" HeaderBar.buttonType="CLOSE" styleClass="pulsante-barra, pulsante-chiudi">
+                <graphic><Region styleClass="ico-chiudi" /></graphic>
+            </Button>
+        </HBox>
+    </trailing>
+</HeaderBar>

@@ -5,12 +5,9 @@ import it.ha137ck.gestoreauto.util.Finestre;
 import javafx.application.Application;
 import javafx.application.HostServices;
 import javafx.fxml.FXMLLoader;
-import it.ha137ck.gestoreauto.control.BarraTitoloController;
-import it.ha137ck.gestoreauto.util.RidimensionaFinestra;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.HeaderBar;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -31,24 +28,18 @@ public class HelloApplication extends Application {
         BorderPane guscio = new BorderPane(contenuto.load());
         guscio.setTop(barra.load());
         guscio.getStyleClass().add("guscio");
-        BarraTitoloController controllerBarra = barra.getController();
-        controllerBarra.collega(stage);
 
-        stage.initStyle(StageStyle.TRANSPARENT); // trasparente: gli angoli arrotondati li disegna il CSS
+        // EXTENDED: finestra vera di Windows (bordi, ombra, angoli, ridimensionamento e aggancio ai bordi nativi)
+        // con il contenuto anche nella zona della barra del titolo
+        stage.initStyle(StageStyle.EXTENDED);
+        HeaderBar.setPrefButtonHeight(stage, 0); // niente pulsanti di sistema: usiamo i nostri (barra-titolo.fxml)
         stage.setTitle("Gestore Auto Personale"); // nome nella barra delle applicazioni
         stage.getIcons().add(Finestre.icona());
-        stage.setMinWidth(830); // 800 x 560 di contenuto + il margine dell'ombra
-        stage.setMinHeight(590);
-        // "involucro": margine trasparente con dietro il riquadro "ombra" (sfocato dal CSS), così l'ombra non pesa sul contenuto
-        Region ombra = new Region();
-        ombra.getStyleClass().add("ombra");
-        ombra.setMouseTransparent(true);
-        StackPane involucro = new StackPane(ombra, guscio);
-        involucro.getStyleClass().add("involucro");
-        Scene scena = Finestre.tema(new Scene(involucro));
-        scena.setFill(Color.TRANSPARENT);
+        stage.setMinWidth(800);
+        stage.setMinHeight(600);
+        Scene scena = Finestre.tema(new Scene(guscio));
+        scena.setFill(Color.web("#161B22")); // colore della barra: dice a Windows che il tema è scuro
         stage.setScene(scena);
-        RidimensionaFinestra.installa(stage, () -> controllerBarra.isNormale());
         stage.show();
     }
 }

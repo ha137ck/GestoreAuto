@@ -82,6 +82,9 @@
                             <mainClass>it.ha137ck.gestoreauto.HelloApplication</mainClass>
                             <options>
                                 <option>--enable-native-access=javafx.graphics</option>
+                                <!-- StageStyle.EXTENDED e HeaderBar sono "preview" in JavaFX 25 (dall'IDE e nel pacchetto le imposta Launcher) -->
+                                <option>-Djavafx.enablePreview=true</option>
+                                <option>-Djavafx.suppressPreviewWarning=true</option>
                             </options>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
