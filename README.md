@@ -2,6 +2,12 @@
 
 **Gestore Auto Personale** è un'applicazione desktop per tenere in ordine tutto ciò che riguarda le proprie auto: storico degli interventi, manutenzioni da fare, problemi segnalati e ricambi da acquistare. I dati restano sul tuo computer, in un file SQLite locale: nessun account, nessun cloud.
 
+![Il Mio Garage](docs/garage.png)
+
+![Scheda di un veicolo: manutenzioni](docs/manutenzioni.png)
+
+*Dati di esempio.*
+
 ## Funzionalità
 
 - **Il Mio Garage**: elenco dei veicoli con foto in miniatura, targa, marca e modello, anno e chilometri. Un triangolo rosso con un numero segnala i veicoli con scadenze imminenti (scadute o entro 15 giorni), così quelli urgenti si riconoscono subito anche con tanti veicoli. In alto un riquadro riepiloga le scadenze dei prossimi 30 giorni.
