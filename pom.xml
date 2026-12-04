@@ -139,6 +139,7 @@
                                         <argument>--main-jar</argument><argument>${project.build.finalName}.jar</argument>
                                         <argument>--main-class</argument><argument>it.ha137ck.gestoreauto.Launcher</argument>
                                         <argument>--dest</argument><argument>${release.dir}</argument>
+                                        <argument>--icon</argument><argument>${project.basedir}/src/main/jpackage/icona.ico</argument>
                                         <!-- l'app gira sul classpath: il runtime minimo va completato con i moduli che servono a JDBC e JavaFX -->
                                         <argument>--add-modules</argument><argument>java.sql,java.desktop,java.xml,java.logging,java.naming,java.scripting,java.prefs,jdk.unsupported</argument>
                                         <argument>--java-options</argument><argument>--enable-native-access=ALL-UNNAMED</argument>
