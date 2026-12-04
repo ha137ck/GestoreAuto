@@ -16,9 +16,7 @@
     <top>
         <VBox spacing="4.0" BorderPane.alignment="CENTER_LEFT">
             <Label styleClass="titolo" text="Veicoli" />
-            <Label styleClass="sottotitolo" text="Seleziona un veicolo per consultarne storico, scadenze, problemi e ricambi" />
-            <Label fx:id="avvisoScadenze" managed="false" styleClass="avviso" visible="false" wrapText="true" />
-            <BorderPane.margin>
+            <Label styleClass="sottotitolo" text="Seleziona un veicolo per consultarne storico, scadenze, problemi e ricambi" />            <BorderPane.margin>
                 <Insets bottom="20.0" />
             </BorderPane.margin>
         </VBox>

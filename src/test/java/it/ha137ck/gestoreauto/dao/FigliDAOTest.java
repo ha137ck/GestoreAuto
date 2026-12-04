@@ -143,7 +143,7 @@ class FigliDAOTest extends BaseDbTest {
     }
 
     @Test
-    void tuttiInterventiETutteManutenzioniDiTuttiIVeicoli() throws Exception {
+    void tuttiInterventiManutenzioniERicambiDiTuttiIVeicoli() throws Exception {
         veicoli.inserisciVeicolo(new Veicolo("ZZ999ZZ", "Fiat Punto", 2010, null, 0, null, null));
         interventi.inserisciIntervento(new Intervento(0, TARGA, LocalDate.of(2024, 1, 1), 0, "Vecchio", null, 10));
         interventi.inserisciIntervento(new Intervento(0, "ZZ999ZZ", LocalDate.of(2025, 1, 1), 0, "Recente", null, 20));
@@ -152,6 +152,9 @@ class FigliDAOTest extends BaseDbTest {
 
         assertEquals(List.of("Recente", "Vecchio"), interventi.getTuttiInterventi().stream().map(Intervento::getTipoIntervento).toList());
         assertEquals(List.of("Fatta", "Da fare"), manutenzioni.getTutteManutenzioni().stream().map(ManutenzioneFutura::getTipoManutenzione).toList());
+        ricambi.inserisciRicambio(new Ricambio(0, TARGA, "Pastiglie", null, null, 45, List.of(), true));
+        ricambi.inserisciRicambio(new Ricambio(0, "ZZ999ZZ", "Filtro", null, null, 12, List.of(), false));
+        assertEquals(List.of("Filtro", "Pastiglie"), ricambi.getTuttiRicambi().stream().map(Ricambio::getNomeRicambio).toList());
     }
 
     @Test

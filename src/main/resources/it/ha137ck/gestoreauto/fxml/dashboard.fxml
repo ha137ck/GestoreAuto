@@ -7,6 +7,8 @@
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -69,26 +71,37 @@
         </VBox>
         <VBox maxWidth="Infinity" prefWidth="100.0" spacing="10.0" styleClass="card, kpi, kpi-giallo" HBox.hgrow="ALWAYS">
             <HBox alignment="CENTER_LEFT" spacing="12.0">
-                <StackPane styleClass="kpi-icona"><Region styleClass="ico-menu, ico-euro" /></StackPane>
-                <Label styleClass="kpi-etichetta" text="Spesa totale interventi" />
+                <StackPane styleClass="kpi-icona"><Region styleClass="ico-menu, ico-ricambi" /></StackPane>
+                <Label styleClass="kpi-etichetta" text="Ricambi da ordinare" />
             </HBox>
-            <Label fx:id="numSpesa" styleClass="kpi-numero" />
-            <ProgressBar fx:id="barraSpesa" maxWidth="Infinity" />
-            <Label fx:id="notaSpesa" styleClass="kpi-nota" />
+            <Label fx:id="numRicambi" styleClass="kpi-numero" />
+            <ProgressBar fx:id="barraRicambi" maxWidth="Infinity" />
+            <Label fx:id="notaRicambi" styleClass="kpi-nota" />
         </VBox>
     </HBox>
 
     <!-- Attività recenti (larga) e veicoli (stretta) -->
     <HBox spacing="16.0" VBox.vgrow="ALWAYS">
         <VBox maxWidth="Infinity" prefWidth="600.0" spacing="12.0" styleClass="card, pannello" HBox.hgrow="ALWAYS">
+            <fx:define>
+                <ToggleGroup fx:id="vista" />
+            </fx:define>
             <HBox alignment="CENTER_LEFT" spacing="12.0">
-                <Label styleClass="titolo-pannello" text="Interventi recenti" />
+                <HBox styleClass="selettore">
+                    <ToggleButton fx:id="vistaProgrammati" selected="true" styleClass="scheda-selettore" text="Programmati" toggleGroup="$vista" />
+                    <ToggleButton fx:id="vistaRecenti" styleClass="scheda-selettore" text="Recenti" toggleGroup="$vista" />
+                </HBox>
                 <Region HBox.hgrow="ALWAYS" />
                 <ComboBox fx:id="periodo" />
             </HBox>
-            <ListView fx:id="listaInterventi" styleClass="lista-pannello" VBox.vgrow="ALWAYS">
-                <placeholder><Label styleClass="kpi-nota" text="Nessun intervento nel periodo" /></placeholder>
-            </ListView>
+            <StackPane VBox.vgrow="ALWAYS">
+                <ListView fx:id="listaProgrammati" styleClass="lista-pannello">
+                    <placeholder><Label styleClass="kpi-nota" text="Nessuna manutenzione da fare" /></placeholder>
+                </ListView>
+                <ListView fx:id="listaInterventi" styleClass="lista-pannello" visible="false">
+                    <placeholder><Label styleClass="kpi-nota" text="Nessun intervento nel periodo" /></placeholder>
+                </ListView>
+            </StackPane>
         </VBox>
         <VBox minWidth="280.0" prefWidth="320.0" spacing="12.0" styleClass="card, pannello">
             <HBox alignment="CENTER_LEFT" minHeight="38.0">

@@ -32,10 +32,19 @@ public class RicambioDAOImpl implements RicambioDAO {
 
     @Override
     public List<Ricambio> getRicambiPerTarga(String targa) throws SQLException {
+        return leggi("SELECT * FROM Ricambi WHERE targa_veicolo = ? ORDER BY nome_ricambio", targa);
+    }
+
+    @Override
+    public List<Ricambio> getTuttiRicambi() throws SQLException {
+        return leggi("SELECT * FROM Ricambi ORDER BY nome_ricambio");
+    }
+
+    // Query con zero o più parametri di tipo testo
+    private List<Ricambio> leggi(String sql, String... parametri) throws SQLException {
         List<Ricambio> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Ricambi WHERE targa_veicolo = ? ORDER BY nome_ricambio";
         try (Connection conn = DatabaseManager.connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, targa);
+            for (int i = 0; i < parametri.length; i++) pstmt.setString(i + 1, parametri[i]);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     lista.add(new Ricambio(rs.getInt("id_ricambio"), rs.getString("targa_veicolo"), rs.getString("nome_ricambio"),

@@ -2,12 +2,15 @@ package it.ha137ck.gestoreauto.control;
 
 import it.ha137ck.gestoreauto.dao.InterventoDAO;
 import it.ha137ck.gestoreauto.dao.ManutenzioneFuturaDAO;
+import it.ha137ck.gestoreauto.dao.RicambioDAO;
 import it.ha137ck.gestoreauto.dao.VeicoloDAO;
 import it.ha137ck.gestoreauto.dao.impl.InterventoDAOImpl;
 import it.ha137ck.gestoreauto.dao.impl.ManutenzioneFuturaDAOImpl;
+import it.ha137ck.gestoreauto.dao.impl.RicambioDAOImpl;
 import it.ha137ck.gestoreauto.dao.impl.VeicoloDAOImpl;
 import it.ha137ck.gestoreauto.entity.Intervento;
 import it.ha137ck.gestoreauto.entity.ManutenzioneFutura;
+import it.ha137ck.gestoreauto.entity.Ricambio;
 import it.ha137ck.gestoreauto.entity.Veicolo;
 import it.ha137ck.gestoreauto.util.Finestre;
 import javafx.collections.FXCollections;
@@ -21,6 +24,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -30,6 +34,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -39,9 +44,12 @@ public class DashboardController {
 
     @FXML private TextField ricerca;
     @FXML private Label badge;
-    @FXML private Label numVeicoli, notaVeicoli, numAttivita, notaAttivita, numSpesa, notaSpesa;
-    @FXML private ProgressBar barraVeicoli, barraAttivita, barraSpesa;
+    @FXML private Label numVeicoli, notaVeicoli, numAttivita, notaAttivita, numRicambi, notaRicambi;
+    @FXML private ProgressBar barraVeicoli, barraAttivita, barraRicambi;
+    @FXML private ToggleGroup vista;
+    @FXML private ToggleButton vistaRecenti;
     @FXML private ComboBox<String> periodo;
+    @FXML private ListView<ManutenzioneFutura> listaProgrammati;
     @FXML private ListView<Intervento> listaInterventi;
     @FXML private ListView<Veicolo> listaVeicoli;
 
@@ -50,7 +58,10 @@ public class DashboardController {
     private final VeicoloDAO veicoloDAO = new VeicoloDAOImpl();
     private final InterventoDAO interventoDAO = new InterventoDAOImpl();
     private final ManutenzioneFuturaDAO manutenzioneDAO = new ManutenzioneFuturaDAOImpl();
+    private final RicambioDAO ricambioDAO = new RicambioDAOImpl();
 
+    private final ObservableList<ManutenzioneFutura> programmati = FXCollections.observableArrayList();
+    private final FilteredList<ManutenzioneFutura> programmatiFiltrati = new FilteredList<>(programmati);
     private final ObservableList<Intervento> interventi = FXCollections.observableArrayList();
     private final ObservableList<Veicolo> veicoli = FXCollections.observableArrayList();
     private final FilteredList<Intervento> interventiFiltrati = new FilteredList<>(interventi);
@@ -62,9 +73,20 @@ public class DashboardController {
     public void initialize() {
         periodo.getItems().setAll("Oggi", "Ultimi 7 giorni", "Questo mese", "Quest'anno", "Tutti");
         periodo.setValue("Questo mese");
+        listaProgrammati.setItems(programmatiFiltrati);
         listaInterventi.setItems(interventiFiltrati);
         listaVeicoli.setItems(veicoliFiltrati);
+        listaProgrammati.setCellFactory(l -> new CellaProgrammato());
         listaInterventi.setCellFactory(l -> new CellaIntervento());
+        // Programmati / Recenti: una delle due liste visibile; il periodo serve solo ai recenti
+        vista.selectedToggleProperty().addListener((o, prima, dopo) -> {
+            if (dopo == null) { vista.selectToggle(prima); return; } // un click sulla scheda attiva non la spegne
+            boolean recenti = dopo == vistaRecenti;
+            listaInterventi.setVisible(recenti);
+            listaProgrammati.setVisible(!recenti);
+            periodo.setVisible(recenti);
+        });
+        periodo.setVisible(false);
         listaVeicoli.setCellFactory(l -> new CellaVeicolo());
         listaVeicoli.setOnMouseClicked(e -> {
             Veicolo v = listaVeicoli.getSelectionModel().getSelectedItem();
@@ -77,18 +99,18 @@ public class DashboardController {
 
     private void carica() {
         List<ManutenzioneFutura> manutenzioni;
+        List<Ricambio> ricambi;
         try {
             veicoli.setAll(veicoloDAO.getTuttiVeicoli());
             interventi.setAll(interventoDAO.getTuttiInterventi());
             manutenzioni = manutenzioneDAO.getTutteManutenzioni();
+            ricambi = ricambioDAO.getTuttiRicambi();
         } catch (SQLException e) {
             Finestre.errore("Errore di lettura dal database: " + e.getMessage());
             return;
         }
-        LocalDate oggi = LocalDate.now();
-        LocalDate limite = oggi.plusDays(GIORNI_IMMINENTE);
         imminenti = manutenzioni.stream()
-                .filter(m -> !m.isCompletata() && m.getDataPrevista() != null && !m.getDataPrevista().isAfter(limite))
+                .filter(m -> !m.isCompletata() && imminente(m.getDataPrevista()))
                 .collect(Collectors.groupingBy(ManutenzioneFutura::getTargaVeicolo, Collectors.counting()));
 
         int n = veicoli.size();
@@ -102,12 +124,17 @@ public class DashboardController {
         barraAttivita.setProgress(manutenzioni.isEmpty() ? 0 : (double) completate / manutenzioni.size());
         notaAttivita.setText(completate + " di " + manutenzioni.size() + " manutenzioni completate");
 
-        double totale = interventi.stream().mapToDouble(Intervento::getCostoTotale).sum();
-        double anno = interventi.stream().filter(i -> i.getDataIntervento() != null && i.getDataIntervento().getYear() == oggi.getYear())
-                .mapToDouble(Intervento::getCostoTotale).sum();
-        numSpesa.setText(Finestre.EURO.format(totale));
-        barraSpesa.setProgress(totale == 0 ? 0 : anno / totale);
-        notaSpesa.setText(Finestre.EURO.format(anno) + " nel " + oggi.getYear());
+        long comprati = ricambi.stream().filter(Ricambio::isComprato).count();
+        double daSpendere = ricambi.stream().filter(r -> !r.isComprato()).mapToDouble(Ricambio::getCosto).sum();
+        numRicambi.setText(String.valueOf(ricambi.size() - comprati));
+        barraRicambi.setProgress(ricambi.isEmpty() ? 0 : (double) comprati / ricambi.size());
+        notaRicambi.setText(ricambi.isEmpty() ? "Nessun ricambio in lista"
+                : comprati + " di " + ricambi.size() + " già acquistati · " + Finestre.EURO.format(daSpendere) + " da spendere");
+
+        // manutenzioni da fare, dalla più vicina; quelle senza data in fondo
+        programmati.setAll(manutenzioni.stream().filter(m -> !m.isCompletata())
+                .sorted(Comparator.comparing(ManutenzioneFutura::getDataPrevista, Comparator.nullsLast(Comparator.naturalOrder())))
+                .toList());
 
         long totaleImminenti = imminenti.values().stream().mapToLong(Long::longValue).sum();
         badge.setText(String.valueOf(totaleImminenti));
@@ -115,6 +142,10 @@ public class DashboardController {
 
         filtra();
         listaVeicoli.refresh(); // i triangoli dipendono da "imminenti", non dagli elementi della lista
+    }
+
+    private static boolean imminente(LocalDate data) {
+        return data != null && !data.isAfter(LocalDate.now().plusDays(GIORNI_IMMINENTE));
     }
 
     // Ricerca (targa, marca/modello, tipo e descrizione) e periodo degli interventi
@@ -131,6 +162,7 @@ public class DashboardController {
         interventiFiltrati.setPredicate(i -> (dal == null || (i.getDataIntervento() != null && !i.getDataIntervento().isBefore(dal)))
                 && contiene(testo, i.getTargaVeicolo(), i.getTipoIntervento(), i.getDescrizione()));
         veicoliFiltrati.setPredicate(v -> contiene(testo, v.getTarga(), v.getMarcaModello()));
+        programmatiFiltrati.setPredicate(m -> contiene(testo, m.getTargaVeicolo(), m.getTipoManutenzione(), m.getDescrizione()));
     }
 
     private static boolean contiene(String testo, String... campi) {
@@ -164,6 +196,28 @@ public class DashboardController {
     @FXML
     void aggiorna() {
         carica();
+    }
+
+    // "09/12/2026   AB123CD · Revisione          scade tra 5 gg" (in rosso se scaduta o entro GIORNI_IMMINENTE giorni)
+    private static class CellaProgrammato extends ListCell<ManutenzioneFutura> {
+        private final Label data = new Label(), descrizione = new Label(), quando = new Label();
+        private final HBox riga = new HBox(16, data, descrizione, quando);
+        {
+            data.getStyleClass().add("testo-secondario");
+            data.setMinWidth(90);
+            descrizione.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(descrizione, Priority.ALWAYS);
+        }
+        @Override protected void updateItem(ManutenzioneFutura m, boolean vuota) {
+            super.updateItem(m, vuota);
+            if (vuota || m == null) { setGraphic(null); return; }
+            LocalDate prevista = m.getDataPrevista();
+            data.setText(prevista == null ? "—" : prevista.format(Finestre.DATA));
+            descrizione.setText(m.getTargaVeicolo() + " · " + m.getTipoManutenzione());
+            quando.setText(prevista == null ? "senza data" : Finestre.quando(prevista));
+            quando.getStyleClass().setAll("label", imminente(prevista) ? "avviso-veicolo" : "testo-secondario");
+            setGraphic(riga);
+        }
     }
 
     // "03/12/2026   AB123CD · Tagliando          120,00 €"

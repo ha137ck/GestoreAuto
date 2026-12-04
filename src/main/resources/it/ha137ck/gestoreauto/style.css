@@ -46,7 +46,6 @@
 .etichetta-campo { -fx-text-fill: #8B949E; -fx-font-weight: bold; }
 .valore-campo { -fx-text-fill: #E6EDF3; }
 .errore { -fx-text-fill: #F85149; }
-.avviso { -fx-background-color: #161B22; -fx-border-color: #D29922; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10 14; -fx-text-fill: #E3B341; -fx-max-width: infinity; }
 .table-cell.cella-imminente { -fx-alignment: CENTER; -fx-padding: 0; }
 .triangolo, .numero-triangolo { -fx-text-overrun: clip; }
 .triangolo { -fx-text-fill: #F85149; -fx-font-size: 22px; }
@@ -269,6 +268,14 @@
 
 .pannello { -fx-padding: 16 18; }
 .titolo-pannello { -fx-font-size: 16px; -fx-font-weight: bold; }
+/* Selettore Programmati / Recenti */
+.selettore { -fx-background-color: #0D1117; -fx-background-radius: 8; -fx-border-color: #30363D; -fx-border-radius: 8; -fx-padding: 3; -fx-spacing: 2; }
+.scheda-selettore, .scheda-selettore:focused {
+    -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 6; -fx-border-color: transparent;
+    -fx-text-fill: #8B949E; -fx-font-weight: bold; -fx-padding: 6 16; -fx-cursor: hand;
+}
+.scheda-selettore:hover { -fx-text-fill: #E6EDF3; }
+.scheda-selettore:selected { -fx-background-color: #2F81F7; -fx-text-fill: white; }
 .list-view.lista-pannello { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
 .lista-pannello .list-cell { -fx-padding: 10 12; }
 .lista-pannello .list-cell:filled:selected .label { -fx-text-fill: white; }

@@ -38,9 +38,7 @@ public class MainController {
     @FXML private TableColumn<Veicolo, Integer> colKm;
     @FXML private TableColumn<Veicolo, Veicolo> colFoto;
     @FXML private TableColumn<Veicolo, Veicolo> colImminente;
-    @FXML private Label avvisoScadenze;
 
-    private static final int GIORNI_PREAVVISO = 30;
     private static final int GIORNI_IMMINENTE = 15;
     private static final double LATO_FOTO = 40;
 
@@ -95,7 +93,7 @@ public class MainController {
         caricaDatiTabella();
     }
 
-    // Veicoli, miniature, triangoli e riquadro delle scadenze (dopo ogni inserimento o eliminazione)
+    // Veicoli, miniature e triangoli delle scadenze (dopo ogni inserimento o eliminazione)
     private void caricaDatiTabella() {
         List<Veicolo> listaAuto;
         try {
@@ -110,33 +108,17 @@ public class MainController {
             if (immagine != null) foto.put(v.getTarga(), immagine);
         }
 
-        LocalDate oggi = LocalDate.now();
         List<ManutenzioneFutura> scadenze;
         try {
-            scadenze = manutenzioneDAO.getScadenzeEntro(oggi.plusDays(GIORNI_PREAVVISO));
+            scadenze = manutenzioneDAO.getScadenzeEntro(LocalDate.now().plusDays(GIORNI_IMMINENTE));
         } catch (SQLException e) {
             Finestre.errore("Errore di lettura dal database: " + e.getMessage());
             scadenze = List.of();
         }
-        LocalDate limiteImminente = oggi.plusDays(GIORNI_IMMINENTE);
-        scadenzeImminenti = scadenze.stream().filter(m -> !m.getDataPrevista().isAfter(limiteImminente))
+        scadenzeImminenti = scadenze.stream()
                 .collect(Collectors.groupingBy(ManutenzioneFutura::getTargaVeicolo, Collectors.counting()));
-        mostraScadenze(scadenze);
 
         tabellaVeicoli.setItems(FXCollections.observableArrayList(listaAuto));
-    }
-
-    // Riquadro con le manutenzioni scadute o in scadenza entro GIORNI_PREAVVISO giorni; nascosto se non ce ne sono
-    private void mostraScadenze(List<ManutenzioneFutura> scadenze) {
-        StringBuilder testo = new StringBuilder("Scadenze da controllare:");
-        for (ManutenzioneFutura m : scadenze) {
-            testo.append("\n• ").append(m.getTargaVeicolo()).append(" – ").append(m.getTipoManutenzione())
-                    .append(" (").append(m.getDataPrevista().format(Finestre.DATA)).append(", ")
-                    .append(Finestre.quando(m.getDataPrevista())).append(")");
-        }
-        avvisoScadenze.setText(testo.toString());
-        avvisoScadenze.setVisible(!scadenze.isEmpty());
-        avvisoScadenze.setManaged(!scadenze.isEmpty());
     }
 
     @FXML
