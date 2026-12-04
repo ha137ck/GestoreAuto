@@ -24,6 +24,13 @@ public class PaginaSchedaController {
 
     private final VeicoloDAO veicoloDAO = new VeicoloDAOImpl();
 
+    // ultimo veicolo visto (dettaglio o tendina): le sezioni del menu laterale si aprono su quello
+    private static String targaRicordata;
+
+    public static void ricorda(String targa) {
+        targaRicordata = targa;
+    }
+
     @FXML
     public void initialize() {
         sceltaVeicolo.setConverter(new StringConverter<>() {
@@ -43,7 +50,11 @@ public class PaginaSchedaController {
             return;
         }
         SchedaBase<?> scheda = loader.getController();
-        sceltaVeicolo.valueProperty().addListener((o, prima, v) -> { if (v != null) scheda.carica(v.getTarga()); });
+        sceltaVeicolo.valueProperty().addListener((o, prima, v) -> {
+            if (v == null) return;
+            ricorda(v.getTarga());
+            scheda.carica(v.getTarga());
+        });
         try {
             sceltaVeicolo.getItems().setAll(veicoloDAO.getTuttiVeicoli());
         } catch (SQLException e) {
@@ -51,6 +62,7 @@ public class PaginaSchedaController {
         }
         // senza veicolo "Aggiungi" salverebbe una riga con targa nulla
         contenitore.setDisable(sceltaVeicolo.getItems().isEmpty());
-        sceltaVeicolo.getSelectionModel().selectFirst();
+        sceltaVeicolo.getItems().stream().filter(v -> v.getTarga().equals(targaRicordata)).findFirst()
+                .ifPresentOrElse(sceltaVeicolo::setValue, () -> sceltaVeicolo.getSelectionModel().selectFirst());
     }
 }

@@ -21,15 +21,9 @@ public class SchedaInterventiController extends SchedaBase<Intervento> {
     @FXML private TableColumn<Intervento, Object> colCosto;
 
     private final InterventoDAO interventoDAO = new InterventoDAOImpl();
-    private Runnable dopoSalvataggio = () -> {};
 
     public SchedaInterventiController() {
         super("intervento", "un intervento", "l'intervento selezionato");
-    }
-
-    // Chiamato quando un intervento salvato può aver cambiato i km del veicolo
-    public void setDopoSalvataggio(Runnable r) {
-        dopoSalvataggio = r;
     }
 
     @FXML
@@ -57,11 +51,5 @@ public class SchedaInterventiController extends SchedaBase<Intervento> {
     @Override
     protected boolean apriForm(Intervento esistente, String titolo) throws IOException {
         return Finestre.<FormInterventoController>apriModale("form-intervento.fxml", titolo, f -> f.prepara(targa, esistente)).isSalvato();
-    }
-
-    @Override
-    protected void dopoSalvataggio() {
-        super.dopoSalvataggio();
-        dopoSalvataggio.run();
     }
 }

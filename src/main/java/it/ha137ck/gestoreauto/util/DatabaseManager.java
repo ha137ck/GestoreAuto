@@ -57,7 +57,8 @@ public class DatabaseManager {
                 + "alimentazione TEXT, "
                 + "chilometraggio INTEGER NOT NULL DEFAULT 0, "
                 + "telaio_vin TEXT, "
-                + "misura_pneumatici TEXT"
+                + "misura_pneumatici TEXT, "
+                + "note TEXT" // note e promemoria della scheda Dettagli
                 + ");";
 
         // 2. Tabella Intervento (Storico)
@@ -118,12 +119,17 @@ public class DatabaseManager {
             stmt.execute(tabellaProblemi);
             stmt.execute(tabellaRicambi);
 
-            // Unica migrazione: i database creati prima del campo "codice di errore" non hanno la colonna
-            boolean haCodiceErrore = false;
-            try (ResultSet rs = stmt.executeQuery("PRAGMA table_info(Problemi)")) {
-                while (rs.next()) haCodiceErrore |= "codice_errore".equals(rs.getString("name"));
-            }
-            if (!haCodiceErrore) stmt.execute("ALTER TABLE Problemi ADD COLUMN codice_errore TEXT");
+            // Migrazioni: i database creati prima di questi campi non hanno la colonna
+            aggiungiColonnaSeManca(stmt, "Problemi", "codice_errore");
+            aggiungiColonnaSeManca(stmt, "Veicoli", "note");
         }
+    }
+
+    // Nomi fissi scritti nel codice, mai input dell'utente: per questo concatenati nell'SQL
+    private static void aggiungiColonnaSeManca(Statement stmt, String tabella, String colonna) throws SQLException {
+        try (ResultSet rs = stmt.executeQuery("PRAGMA table_info(" + tabella + ")")) {
+            while (rs.next()) if (colonna.equals(rs.getString("name"))) return;
+        }
+        stmt.execute("ALTER TABLE " + tabella + " ADD COLUMN " + colonna + " TEXT");
     }
 }

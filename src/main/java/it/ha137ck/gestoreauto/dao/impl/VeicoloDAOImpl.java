@@ -78,6 +78,27 @@ public class VeicoloDAOImpl implements VeicoloDAO {
         }
     }
 
+    @Override
+    public String getNote(String targa) throws SQLException {
+        try (Connection conn = DatabaseManager.connect();
+             PreparedStatement pstmt = conn.prepareStatement("SELECT note FROM Veicoli WHERE targa = ?")) {
+            pstmt.setString(1, targa);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                return rs.next() ? rs.getString("note") : null;
+            }
+        }
+    }
+
+    @Override
+    public void salvaNote(String targa, String note) throws SQLException {
+        try (Connection conn = DatabaseManager.connect();
+             PreparedStatement pstmt = conn.prepareStatement("UPDATE Veicoli SET note = ? WHERE targa = ?")) {
+            pstmt.setString(1, note);
+            pstmt.setString(2, targa);
+            pstmt.executeUpdate();
+        }
+    }
+
     private static Veicolo daRiga(ResultSet rs) throws SQLException {
         // rs.getInt darebbe 0 per NULL
         int anno = rs.getInt("anno_immatricolazione");

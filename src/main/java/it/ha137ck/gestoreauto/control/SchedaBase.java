@@ -46,11 +46,6 @@ public abstract class SchedaBase<T> {
         }
     }
 
-    // Dopo un salvataggio dal form
-    protected void dopoSalvataggio() {
-        ricarica();
-    }
-
     @FXML
     void aggiungi() {
         form(null);
@@ -82,7 +77,7 @@ public abstract class SchedaBase<T> {
 
     private void form(T esistente) {
         try {
-            if (apriForm(esistente, (esistente == null ? "Aggiungi " : "Modifica ") + nome)) dopoSalvataggio();
+            if (apriForm(esistente, (esistente == null ? "Aggiungi " : "Modifica ") + nome)) ricarica();
         } catch (IOException e) {
             Finestre.errore("Impossibile aprire il form: " + e.getMessage());
         }

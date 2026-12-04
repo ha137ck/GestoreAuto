@@ -3,79 +3,118 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.control.Tab?>
-<?import javafx.scene.control.TabPane?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
 
+<!-- Dettaglio del veicolo: a sinistra dati tecnici e riepilogo, a destra foto e note.
+     Interventi, manutenzioni, problemi e ricambi si aprono dal menu laterale (sul veicolo visto qui) -->
 <BorderPane prefHeight="640.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.ha137ck.gestoreauto.control.DettaglioVeicoloController">
     <top>
         <VBox alignment="CENTER_LEFT" spacing="12.0">
             <padding>
-                <Insets bottom="8.0" left="24.0" right="24.0" top="24.0" />
+                <Insets left="32.0" right="32.0" top="24.0" />
             </padding>
             <Button onAction="#tornaAlGarage" text="← Torna ai Veicoli" />
-            <Label fx:id="etichettaVeicolo" styleClass="titolo-sezione" />
+            <Label fx:id="etichettaVeicolo" styleClass="titolo" />
         </VBox>
     </top>
     <center>
-        <TabPane tabClosingPolicy="UNAVAILABLE">
-            <Tab text="Dettagli Veicolo">
-                <VBox spacing="16.0">
-                    <padding>
-                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                    </padding>
-                    <HBox spacing="16.0">
-                        <GridPane hgap="20.0" styleClass="card" vgap="14.0" HBox.hgrow="ALWAYS" maxWidth="Infinity">
-                            <padding>
-                                <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
-                            </padding>
+        <ScrollPane fitToWidth="true">
+            <HBox spacing="20.0">
+                <padding>
+                    <Insets bottom="24.0" left="32.0" right="32.0" top="20.0" />
+                </padding>
+
+                <!-- Colonna sinistra -->
+                <VBox spacing="20.0" HBox.hgrow="ALWAYS">
+                    <VBox spacing="18.0" styleClass="card, pannello">
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <Label styleClass="titolo-pannello" text="Dati tecnici" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button onAction="#modificaVeicolo" styleClass="primario" text="Modifica Dati Veicolo" />
+                        </HBox>
+                        <GridPane hgap="24.0" vgap="18.0">
                             <columnConstraints>
-                                <ColumnConstraints minWidth="170.0" />
-                                <ColumnConstraints hgrow="ALWAYS" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
                             </columnConstraints>
-                            <Label styleClass="etichetta-campo" text="Targa" GridPane.rowIndex="0" />
-                            <Label styleClass="valore-campo" fx:id="valoreTarga" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                            <Label styleClass="etichetta-campo" text="Marca e Modello" GridPane.rowIndex="1" />
-                            <Label styleClass="valore-campo" fx:id="valoreMarcaModello" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                            <Label styleClass="etichetta-campo" text="Anno immatricolazione" GridPane.rowIndex="2" />
-                            <Label styleClass="valore-campo" fx:id="valoreAnno" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                            <Label styleClass="etichetta-campo" text="Alimentazione" GridPane.rowIndex="3" />
-                            <Label styleClass="valore-campo" fx:id="valoreAlimentazione" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                            <Label styleClass="etichetta-campo" text="Chilometraggio" GridPane.rowIndex="4" />
-                            <Label styleClass="valore-campo" fx:id="valoreKm" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                            <Label styleClass="etichetta-campo" text="Telaio (VIN)" GridPane.rowIndex="5" />
-                            <Label styleClass="valore-campo" fx:id="valoreVIN" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                            <Label styleClass="etichetta-campo" text="Misura pneumatici" GridPane.rowIndex="6" />
-                            <Label styleClass="valore-campo" fx:id="valorePneumatici" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                            <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label styleClass="etichetta-campo" text="Targa" />
+                                <Label fx:id="valoreTarga" styleClass="valore-campo" />
+                            </VBox>
+                            <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label styleClass="etichetta-campo" text="Marca e Modello" />
+                                <Label fx:id="valoreMarcaModello" styleClass="valore-campo" />
+                            </VBox>
+                            <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label styleClass="etichetta-campo" text="Anno immatricolazione" />
+                                <Label fx:id="valoreAnno" styleClass="valore-campo" />
+                            </VBox>
+                            <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Label styleClass="etichetta-campo" text="Alimentazione" />
+                                <Label fx:id="valoreAlimentazione" styleClass="valore-campo" />
+                            </VBox>
+                            <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                <Label styleClass="etichetta-campo" text="Chilometraggio" />
+                                <Label fx:id="valoreKm" styleClass="valore-campo" />
+                            </VBox>
+                            <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                <Label styleClass="etichetta-campo" text="Misura pneumatici" />
+                                <Label fx:id="valorePneumatici" styleClass="valore-campo" />
+                            </VBox>
+                            <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3">
+                                <Label styleClass="etichetta-campo" text="Telaio (VIN)" />
+                                <Label fx:id="valoreVIN" styleClass="valore-campo" />
+                            </VBox>
                         </GridPane>
-                        <StackPane fx:id="riquadroFoto" onMouseClicked="#scegliFoto" prefHeight="240.0" prefWidth="240.0" minWidth="240.0" styleClass="riquadro-foto">
-                            <ImageView fx:id="vistaFoto" fitHeight="236.0" fitWidth="236.0" preserveRatio="true" />
-                            <Label fx:id="testoFoto" text="Premi per aggiungere una foto" textAlignment="CENTER" wrapText="true" />
-                        </StackPane>
-                    </HBox>
-                    <HBox>
-                        <Button onAction="#modificaVeicolo" styleClass="primario" text="Modifica Dati Veicolo" />
-                    </HBox>
+                    </VBox>
+
+                    <VBox spacing="14.0" styleClass="card, pannello">
+                        <Label styleClass="titolo-pannello" text="Riepilogo" />
+                        <HBox spacing="14.0">
+                            <VBox maxWidth="Infinity" prefWidth="100.0" spacing="6.0" styleClass="mini-box" HBox.hgrow="ALWAYS">
+                                <Label styleClass="kpi-etichetta" text="Prossima scadenza" />
+                                <Label fx:id="valoreScadenza" styleClass="mini-valore" />
+                                <Label fx:id="notaScadenza" styleClass="kpi-nota" wrapText="true" />
+                            </VBox>
+                            <VBox maxWidth="Infinity" prefWidth="100.0" spacing="6.0" styleClass="mini-box" HBox.hgrow="ALWAYS">
+                                <Label styleClass="kpi-etichetta" text="Problemi aperti" />
+                                <Label fx:id="valoreProblemi" styleClass="mini-valore" />
+                                <Label fx:id="notaProblemi" styleClass="kpi-nota" wrapText="true" />
+                            </VBox>
+                            <VBox maxWidth="Infinity" prefWidth="100.0" spacing="6.0" styleClass="mini-box" HBox.hgrow="ALWAYS">
+                                <Label styleClass="kpi-etichetta" text="Ultimo intervento" />
+                                <Label fx:id="valoreIntervento" styleClass="mini-valore" />
+                                <Label fx:id="notaIntervento" styleClass="kpi-nota" wrapText="true" />
+                            </VBox>
+                        </HBox>
+                    </VBox>
                 </VBox>
-            </Tab>
-            <Tab text="Interventi">
-                <fx:include fx:id="schedaInterventi" source="scheda-interventi.fxml" />
-            </Tab>
-            <Tab text="Manutenzioni">
-                <fx:include fx:id="schedaManutenzioni" source="scheda-manutenzioni.fxml" />
-            </Tab>
-            <Tab text="Problemi">
-                <fx:include fx:id="schedaProblemi" source="scheda-problemi.fxml" />
-            </Tab>
-            <Tab text="Ricambi">
-                <fx:include fx:id="schedaRicambi" source="scheda-ricambi.fxml" />
-            </Tab>
-        </TabPane>
+
+                <!-- Colonna destra -->
+                <VBox minWidth="400.0" prefWidth="420.0" spacing="20.0">
+                    <StackPane fx:id="riquadroFoto" minHeight="315.0" onMouseClicked="#scegliFoto" prefHeight="315.0" styleClass="riquadro-foto">
+                        <ImageView fx:id="vistaFoto" fitHeight="305.0" fitWidth="410.0" preserveRatio="true" />
+                        <Label fx:id="testoFoto" text="Premi per aggiungere una foto" textAlignment="CENTER" wrapText="true" />
+                    </StackPane>
+                    <VBox spacing="10.0" styleClass="card, pannello" VBox.vgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <Label styleClass="titolo-pannello" text="Note e promemoria" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="statoNote" styleClass="kpi-nota" />
+                        </HBox>
+                        <TextArea fx:id="note" prefRowCount="6" promptText="Scrivi qui note e promemoria per questo veicolo…" wrapText="true" VBox.vgrow="ALWAYS" />
+                    </VBox>
+                </VBox>
+            </HBox>
+        </ScrollPane>
     </center>
 </BorderPane>

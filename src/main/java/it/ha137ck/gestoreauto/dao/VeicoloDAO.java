@@ -11,5 +11,8 @@ public interface VeicoloDAO {
     Veicolo getVeicoloPerTarga(String targa) throws SQLException;
     void aggiornaVeicolo(Veicolo veicolo) throws SQLException;
     void eliminaVeicolo(String targa) throws SQLException;
+    // note e promemoria del veicolo (null se mai scritte); non fanno parte di Veicolo, si leggono solo nel dettaglio
+    String getNote(String targa) throws SQLException;
+    void salvaNote(String targa, String note) throws SQLException;
 
 }

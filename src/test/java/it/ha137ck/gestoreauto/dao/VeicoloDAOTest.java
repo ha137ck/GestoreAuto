@@ -62,4 +62,15 @@ class VeicoloDAOTest extends BaseDbTest {
         dao.eliminaVeicolo("AB123CD");
         assertNull(dao.getVeicoloPerTarga("AB123CD"));
     }
+
+    @Test
+    void noteSiSalvanoESopravvivonoAllaModificaDelVeicolo() throws Exception {
+        Veicolo v = new Veicolo("AB123CD", "Fiat Panda", 2015, null, 0, null, null);
+        dao.inserisciVeicolo(v);
+        assertNull(dao.getNote("AB123CD"));
+        dao.salvaNote("AB123CD", "Cambiare tergicristalli");
+        v.setChilometraggio(1000);
+        dao.aggiornaVeicolo(v);
+        assertEquals("Cambiare tergicristalli", dao.getNote("AB123CD"));
+    }
 }
