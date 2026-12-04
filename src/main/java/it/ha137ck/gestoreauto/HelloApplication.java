@@ -44,6 +44,8 @@ public class HelloApplication extends Application {
         stage.getIcons().add(Finestre.icona());
         stage.setMinWidth(1000);
         stage.setMinHeight(640);
+        stage.setWidth(1290);
+        stage.setHeight(720);
         Scene scena = Finestre.tema(new Scene(guscio));
         scena.setFill(Color.web("#161B22")); // colore della barra: dice a Windows che il tema è scuro
         stage.setScene(scena);
